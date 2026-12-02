@@ -37,3 +37,7 @@ downstream_v2.py, 5 seeds, results/noise/downstream_v2.json. hw = S=1e5, p=1e-3,
 lp_cutting_ckpt.py 384: gap 2.26e-7 at it17, 2.78e-7 at it18 (plateau); stopped manually, bk_384.npy = it18 iterate (dense recheck n*delta=0.27770).
 n*delta_384 in [0.277598, 0.277704]. Predictions A 0.2908, B 0.2803, C 0.2762, D 0.2918 -> Theta(1/n) forms miss by 0.013-0.014 (~9x wobble), o(1/n) forms bracket it.
 n=512 run 1 crashed at it4 (all three HiGHS methods status 15); added presolve-off fallbacks, resumed from ckpt (results/cut_512.txt; old log cut_512_run1.txt).
+
+## 20. Pre-registered held-out n=512 (W4), 2026-12-02
+Resumed run (presolve-off fallbacks) reached gap 1.58e-7 at it13: n*delta_512 in [0.270691, 0.270772]; then at it15 all five LP methods failed (status 15) and the run ended. it13 coefficients were overwritten by it14 (no bk_512.npy saved); the bracket is from the log.
+Predictions A 0.2869, B 0.2737, C 0.2683, D 0.2885 -> A/D miss by 0.016-0.018, B/C bracket it. 1/(n delta) increments 256->384->512: 0.224, 0.222 per doubling. Paper updated (tab:heldout, tab:mu, fig_rate, abstract n<=512).

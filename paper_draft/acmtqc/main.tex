@@ -19,7 +19,7 @@
 \theoremstyle{acmdefinition}
 \newtheorem{claim}[theorem]{Claim}
 \newcommand{\status}[1]{\textsc{#1}}
-\newcommand{\OBSA}{$\mathbf{0.2777}$}\newcommand{\OBSB}{(running)}\newcommand{\RATERESULT}{At $n=384$ the cutting-plane run reaches the same $\approx2\cdot10^{-7}$ plateau as for $n\le256$ (after $18$ iterations; we stopped it there) and gives $n\delta_{384}\in[0.27760,0.27770]$. Both $\Theta(1/n)$ forms miss by $0.013$--$0.014$, about $9$ times the rms wobble for $n\ge64$; the $o(1/n)$ forms bracket the observation, C from below ($-0.0014$) and B from above ($+0.0026$). The increment of $1/(n\delta_n)$ from $n=256$ to $384$, $0.131$, is $0.224$ per doubling of $n$, again as form B predicts. The prediction for $n=384$ was therefore confirmed for the $o(1/n)$ group and failed for the $\Theta(1/n)$ group. The run for $n=512$ is still in progress.}
+\newcommand{\OBSA}{$\mathbf{0.2777}$}\newcommand{\OBSB}{$\mathbf{0.2707}$}\newcommand{\RATERESULT}{Both runs reach the same $\approx2\cdot10^{-7}$ plateau as for $n\le256$ (Table~\ref{tab:mu}) and give $n\delta_{384}\in[0.27760,0.27770]$ and $n\delta_{512}\in[0.27069,0.27077]$. Both $\Theta(1/n)$ forms miss, by $0.013$--$0.014$ at $n=384$ and $0.016$--$0.018$ at $n=512$, that is $9$--$12$ times the rms wobble for $n\ge64$, and the miss grows with $n$. The $o(1/n)$ forms bracket both observations, C from below ($-0.0014$, $-0.0024$) and B from above ($+0.0026$, $+0.0030$). The increments of $1/(n\delta_n)$ over $256\to384\to512$ are $0.224$ and $0.222$ per doubling of $n$, as for every doubling since $n=32$ and as form B predicts. The pre-registered predictions were therefore confirmed for the $o(1/n)$ group and failed for the $\Theta(1/n)$ group at both held-out sizes. This is evidence, not proof: a $\Theta(1/n)$ form with a much smaller limit than A and D cannot be excluded at $n\le512$.}
 
 \begin{document}
 
@@ -35,7 +35,7 @@
   \country{Country}}
 
 \begin{abstract}
-Gram encodings turn a feature vector $a\in[0,\pi/2]^d$ into an image with pixels $g(a_i+a_j)$, where $g$ is the measured expectation value of a single-qubit data re-uploading circuit with $n$ encoding gates. We ask how faithfully such an encoder preserves its input. The worst-case lower Lipschitz constant of the whole image is exactly $\mu(g)\sqrt{d+2}$, with $\mu(g)=\min_{[0,\pi]}|g'|$, and maximising $\mu$ over realisable maps is an extremal problem for bounded trigonometric polynomials. The degree-1 map $\cos x$ of Gramian angular fields has $\mu=0$. We prove $\mu_2=2\sqrt2/(3^{1/4}(3+\sqrt3))$ and $1/n^2\lesssim2/\pi-\mu_n\le16/n$, and compute $\mu_n$ numerically up to $n=256$. Under ideal shot noise $\cos x$ is worst-case optimal, but any depolarising or readout error reverses this: its worst-case Fisher information drops to zero, that of a map with $\mu>0$ stays of order $\mu^2$, and the gate error sets an optimal depth. With fixed-range scaling, a CNN reaches $0.92$--$0.97$ accuracy with $\mu$-optimal maps against $0.63$--$0.68$ with $\cos x$ near the edge of the data range. All results are classical simulations.
+Gram encodings turn a feature vector $a\in[0,\pi/2]^d$ into an image with pixels $g(a_i+a_j)$, where $g$ is the measured expectation value of a single-qubit data re-uploading circuit with $n$ encoding gates. We ask how faithfully such an encoder preserves its input. The worst-case lower Lipschitz constant of the whole image is exactly $\mu(g)\sqrt{d+2}$, with $\mu(g)=\min_{[0,\pi]}|g'|$, and maximising $\mu$ over realisable maps is an extremal problem for bounded trigonometric polynomials. The degree-1 map $\cos x$ of Gramian angular fields has $\mu=0$. We prove $\mu_2=2\sqrt2/(3^{1/4}(3+\sqrt3))$ and $1/n^2\lesssim2/\pi-\mu_n\le16/n$, and compute $\mu_n$ numerically up to $n=512$. Under ideal shot noise $\cos x$ is worst-case optimal, but any depolarising or readout error reverses this: its worst-case Fisher information drops to zero, that of a map with $\mu>0$ stays of order $\mu^2$, and the gate error sets an optimal depth. With fixed-range scaling, a CNN reaches $0.92$--$0.97$ accuracy with $\mu$-optimal maps against $0.63$--$0.68$ with $\cos x$ near the edge of the data range. All results are classical simulations.
 \end{abstract}
 
 \begin{CCSXML}
@@ -74,7 +74,7 @@ Re-uploading models are truncated Fourier series, and many of them admit efficie
 \paragraph{Why this is not ramp approximation.}
 At first sight one could just approximate the ramp by a Fourier series. That is not the problem here. We show that the realisable class is \emph{exactly} the trigonometric polynomials of degree $\le n$ with $\sup_{\mathbb R}|g|\le1$. The slope constraint then holds only on half a period. The sup bound holds everywhere, and the return half-period is otherwise free. The extremal maps use that freedom: just past the data interval they swing from $+1$ to $-1$ and then oscillate at full amplitude. Their deficit also decays faster than ramp approximation suggests. The result is an extremal problem that, to our knowledge, has not been studied before. It sits next to Beurling--Selberg and monotone approximation without being either one.
 
-\paragraph{Scope.} One qubit, serial Pauli encodings, data range $[0,\pi/2]$, and $n\le256$, all in classical simulation, with shot, depolarising and readout noise simulated but no device runs. We make no advantage claim. The characterisation of the realisable class (Claim~\ref{cl:class}) follows from known results and is a tool, not a contribution. Each result carries one of four labels: \status{proved}; \status{derived} (from cited lemmas); \status{numerical}; or \status{conjecture}.
+\paragraph{Scope.} One qubit, serial Pauli encodings, data range $[0,\pi/2]$, and $n\le512$, all in classical simulation, with shot, depolarising and readout noise simulated but no device runs. We make no advantage claim. The characterisation of the realisable class (Claim~\ref{cl:class}) follows from known results and is a tool, not a contribution. Each result carries one of four labels: \status{proved}; \status{derived} (from cited lemmas); \status{numerical}; or \status{conjecture}.
 
 \paragraph{Contributions.}
 \begin{itemize}
@@ -84,7 +84,7 @@ At first sight one could just approximate the ramp by a Fourier series. That is 
 \item \status{Proved}: $\mu_n^2/(\pi n^2)\le\delta_n\le16/n$. The upper bound comes from a Jackson-kernel construction whose profile is pre-compensated for the kernel tail; the direct construction loses a factor $\log n$ or more.
 \item \status{Proved}: under ideal binomial shot noise, every injective map with $|g|\le1$ has $\min_{[0,\pi]}g'^2/(1-g^2)\le1$, with equality only for $\pm\cos x$. Under any contraction $\langle Z\rangle\mapsto\alpha g+\beta$ with $\alpha+|\beta|<1$ (depolarising noise, readout error), the worst-case Fisher information lies between $\alpha^2\mu(g)^2$ and $\alpha^2\mu(g)^2/(1-(\alpha+|\beta|)^2)$, so it vanishes for $\cos x$ and $\mu$ is again the right objective.
 \item \status{Numerical}: per-pixel decoding, joint decoding and a downstream CNN under shot, depolarising, readout and 8-bit noise, with a rescaled degree-1 baseline and standard min--max GASF; the gate error sets an optimal depth ($n\approx48$ at $p=10^{-4}$, $n\approx16$--$20$ at $p=10^{-3}$).
-\item \status{Numerical}: explicit circuits for the optimisers up to $n=256$, validated by independent simulation; values of $\mu_n$ for $n\le256$ to about seven digits, a pre-registered test of four asymptotic forms, and rescaled encodings at equal gate count that close a further $26$--$41\%$ of the gap for $8\le n\le64$. \status{Conjecture}: $\delta_n=o(1/n)$, plausibly $\asymp1/(n\log n)$.
+\item \status{Numerical}: explicit circuits for the optimisers up to $n=256$, validated by independent simulation; values of $\mu_n$ for $n\le512$ to about seven digits, a pre-registered test of four asymptotic forms, and rescaled encodings at equal gate count that close a further $26$--$41\%$ of the gap for $8\le n\le64$. \status{Conjecture}: $\delta_n=o(1/n)$, plausibly $\asymp1/(n\log n)$.
 \end{itemize}
 
 %=====================================================================
@@ -270,7 +270,7 @@ We solve~\eqref{eq:lp} on a finite active set of points (Algorithm~\ref{alg:cut}
 
 \begin{table}[t]
 \centering\small
-\caption{Optimal modulus (\status{numerical}). For $n\le7$ the values come from a dense discretised LP whose bounds agree to $\approx10^{-6}$. For $n\ge8$, lower and upper are the numerical bounds of Algorithm~\ref{alg:cut}; every run stopped at the $60$-iteration cap with a gap of $1.0$--$1.6\cdot10^{-7}$, so only about seven digits are significant. The $n=192$ run stalled with a much wider gap (bracket $n\delta_n\in[0.296,0.317]$) and is excluded. At $n=256$, $\mu_n/(2/\pi)=0.99824$. $^\ast$The $n=384$ row is the pre-registered held-out run (checkpointed solver with fallback LP methods, run on a shared machine), stopped after $18$ iterations at a gap of $2.8\cdot10^{-7}$.}
+\caption{Optimal modulus (\status{numerical}). For $n\le7$ the values come from a dense discretised LP whose bounds agree to $\approx10^{-6}$. For $n\ge8$, lower and upper are the numerical bounds of Algorithm~\ref{alg:cut}; every run stopped at the $60$-iteration cap with a gap of $1.0$--$1.6\cdot10^{-7}$, so only about seven digits are significant. The $n=192$ run stalled with a much wider gap (bracket $n\delta_n\in[0.296,0.317]$) and is excluded. At $n=256$, $\mu_n/(2/\pi)=0.99824$. $^\ast$Pre-registered held-out runs (checkpointed solver with fallback LP methods, on a shared machine). The $n=384$ run was stopped after $18$ iterations at a gap of $2.8\cdot10^{-7}$; for $n=512$ we report iteration $13$ (gap $1.6\cdot10^{-7}$), after which every LP method failed at iteration $15$.}
 \label{tab:mu}
 \setlength{\tabcolsep}{3.2pt}
 \begin{tabular}{rllcr}
@@ -303,6 +303,7 @@ $n$ & $\mu_n$ (lower) & $\mu_n$ (upper) & $n\delta_n$ & time\\
 160 & 0.6347319434 & 0.6347321031 & 0.302040 & 1111\,s\\
 256 & 0.6354942519 & 0.6354944137 & 0.288112 & 4161\,s\\
 384 & 0.6358965842 & 0.6358968618 & 0.277651 & 5.1\,h$^\ast$\\
+512 & 0.6360909215 & 0.6360910792 & 0.270732 & 7.6\,h$^\ast$\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -476,7 +477,7 @@ If the image is computed exactly and then stored or quantised, as in classical G
 \paragraph{Open problems.}
 (1) The true rate of $\delta_n$, and any lower bound better than $1/n^2$. The Erd\H{o}s-style comparison argument~\cite{Erdos1939Extremum} is one candidate tool. (2) Closed forms or certificates for $n=3,\dots,8$, and an explanation of the period-3 effect. (3) A stable phase finder for random targets at large $n$ (our explicit circuits cover all optimisers up to $n=256$). (4) The optimal rescaling $c^*$ and its rate, and maps that maximise $\min F_{\alpha,\beta}$ for given device noise rather than $\mu$. (5) Downstream tests on real time-series benchmarks, and maps that are both $\mu$-optimal and steep in the interior.
 
-\paragraph{Limitations.} This is a classical simulation of one qubit with $n\le256$. It includes simulated shot, depolarising, readout and quantisation noise, but no device runs, no coherent or drift errors, and no multi-qubit circuits. The downstream test uses one synthetic task and one small CNN, on which per-series min--max GASF matches the best map. The $o(1/n)$ rate is a conjecture based on fits and a pre-registered test, not a theorem, and the numerical values of $\mu_n$ are not interval-certified.
+\paragraph{Limitations.} This is a classical simulation of one qubit with $n\le512$. It includes simulated shot, depolarising, readout and quantisation noise, but no device runs, no coherent or drift errors, and no multi-qubit circuits. The downstream test uses one synthetic task and one small CNN, on which per-series min--max GASF matches the best map. The $o(1/n)$ rate is a conjecture based on fits and a pre-registered test, not a theorem, and the numerical values of $\mu_n$ are not interval-certified.
 
 
 \section*{Code and Data Availability}
