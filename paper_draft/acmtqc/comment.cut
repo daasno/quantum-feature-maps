@@ -1,0 +1,2 @@
+%% TODO(authors): add funding (grant numbers) and personal thanks here, or state that no specific funding was received.
+The computations used SciPy with the HiGHS linear-programming solver, mpmath and PyTorch, and ran on a single workstation. Generative AI (Claude, Anthropic) was used to assist with writing code, running the numerical experiments and editing the text. The authors checked the proofs, the code and the results, and take full responsibility for the content of this article.

@@ -1,0 +1,77 @@
+part A done (0s)
+B uniform     cos (n=1, GAF)         S=1000           joint=8.14e-03 diag-only=1.60e-02 crb=0.0073431307102249585
+B uniform     cos (n=1, GAF)         S=100000         joint=8.34e-04 diag-only=1.60e-03 crb=0.0007343130710224959
+B uniform     cos (n=1, GAF)         S=1000, 8-bit    joint=8.23e-03 diag-only=1.69e-02 crb=0.007460526610373183
+B uniform     cos (n=1, GAF)         S=100000, 8-bit  joint=1.06e-03 diag-only=7.11e-03 crb=0.0010459202829593765
+B uniform     cos (n=1, GAF)         S=inf, 8-bit     joint=6.71e-04 diag-only=6.84e-03 crb=0.0006759600999687394
+B uniform     g2                     S=1000           joint=1.21e-02 diag-only=2.45e-02 crb=0.011778991977617751
+B uniform     g2                     S=100000         joint=1.21e-03 diag-only=2.51e-03 crb=0.0011778991977617749
+B uniform     g2                     S=1000, 8-bit    joint=1.22e-02 diag-only=2.46e-02 crb=0.011819188575695224
+B uniform     g2                     S=100000, 8-bit  joint=1.51e-03 diag-only=3.15e-03 crb=0.001518469830457285
+B uniform     g2                     S=inf, 8-bit     joint=9.43e-04 diag-only=2.02e-03 crb=0.0009425479341043703
+B uniform     g8                     S=1000           joint=1.14e-02 diag-only=2.27e-02 crb=0.010867507662762576
+B uniform     g8                     S=100000         joint=1.12e-03 diag-only=2.25e-03 crb=0.0010867507662762575
+B uniform     g8                     S=1000, 8-bit    joint=1.13e-02 diag-only=2.24e-02 crb=0.010906587137008985
+B uniform     g8                     S=100000, 8-bit  joint=1.42e-03 diag-only=2.91e-03 crb=0.0014120325257536066
+B uniform     g8                     S=inf, 8-bit     joint=8.68e-04 diag-only=1.83e-03 crb=0.0008822102879385374
+B uniform     g32                    S=1000           joint=1.05e-02 diag-only=2.09e-02 crb=0.010095844711138583
+B uniform     g32                    S=100000         joint=1.06e-03 diag-only=2.11e-03 crb=0.0010095844711138584
+B uniform     g32                    S=1000, 8-bit    joint=1.05e-02 diag-only=2.09e-02 crb=0.0101359930956928
+B uniform     g32                    S=100000, 8-bit  joint=1.35e-03 diag-only=2.75e-03 crb=0.001329785908089069
+B uniform     g32                    S=inf, 8-bit     joint=8.04e-04 diag-only=1.75e-03 crb=0.0008387692594612672
+B uniform     ramp (classical ref.)  S=1000           joint=1.03e-02 diag-only=2.06e-02 crb=0.00984087999522324
+B uniform     ramp (classical ref.)  S=100000         joint=1.03e-03 diag-only=2.05e-03 crb=0.0009840879995223239
+B uniform     ramp (classical ref.)  S=1000, 8-bit    joint=1.03e-02 diag-only=2.05e-02 crb=0.009882608372237532
+B uniform     ramp (classical ref.)  S=100000, 8-bit  joint=1.33e-03 diag-only=2.72e-03 crb=0.0013049142207545853
+B uniform     ramp (classical ref.)  S=inf, 8-bit     joint=8.27e-04 diag-only=1.79e-03 crb=0.0008258483931214548
+B low cluster cos (n=1, GAF)         S=1000           joint=8.49e-03 diag-only=1.71e-02 crb=0.007343130707542365
+B low cluster cos (n=1, GAF)         S=100000         joint=8.77e-04 diag-only=1.57e-03 crb=0.0007343130707542363
+B low cluster cos (n=1, GAF)         S=1000, 8-bit    joint=9.14e-03 diag-only=2.10e-02 crb=0.008867726155095089
+B low cluster cos (n=1, GAF)         S=100000, 8-bit  joint=4.04e-03 diag-only=1.50e-02 crb=0.004144678247618932
+B low cluster cos (n=1, GAF)         S=inf, 8-bit     joint=3.91e-03 diag-only=1.50e-02 crb=0.00405338012890538
+B low cluster g2                     S=1000           joint=7.16e-03 diag-only=1.51e-02 crb=0.007183307179556023
+B low cluster g2                     S=100000         joint=7.24e-04 diag-only=1.56e-03 crb=0.0007183307179556023
+B low cluster g2                     S=1000, 8-bit    joint=7.22e-03 diag-only=1.50e-02 crb=0.007244646364790397
+B low cluster g2                     S=100000, 8-bit  joint=1.18e-03 diag-only=2.47e-03 crb=0.0011796805349417066
+B low cluster g2                     S=inf, 8-bit     joint=9.58e-04 diag-only=2.00e-03 crb=0.0009328920108217473
+B low cluster g8                     S=1000           joint=5.77e-03 diag-only=1.27e-02 crb=0.005700944901709535
+B low cluster g8                     S=100000         joint=5.75e-04 diag-only=1.26e-03 crb=0.0005700944901709535
+B low cluster g8                     S=1000, 8-bit    joint=5.87e-03 diag-only=1.25e-02 crb=0.00575735343530439
+B low cluster g8                     S=100000, 8-bit  joint=9.77e-04 diag-only=2.14e-03 crb=0.0009776606416671287
+B low cluster g8                     S=inf, 8-bit     joint=7.87e-04 diag-only=1.75e-03 crb=0.0007897345008463113
+B low cluster g32                    S=1000           joint=5.20e-03 diag-only=1.14e-02 crb=0.005104153711413637
+B low cluster g32                    S=100000         joint=5.22e-04 diag-only=1.14e-03 crb=0.0005104153711413638
+B low cluster g32                    S=1000, 8-bit    joint=5.23e-03 diag-only=1.13e-02 crb=0.005175858245695499
+B low cluster g32                    S=100000, 8-bit  joint=9.84e-04 diag-only=2.09e-03 crb=0.0009770221655001948
+B low cluster g32                    S=inf, 8-bit     joint=7.97e-04 diag-only=1.77e-03 crb=0.0008257725391168201
+B low cluster ramp (classical ref.)  S=1000           joint=4.91e-03 diag-only=1.06e-02 crb=0.004691083044155796
+B low cluster ramp (classical ref.)  S=100000         joint=4.88e-04 diag-only=1.07e-03 crb=0.00046910830441557953
+B low cluster ramp (classical ref.)  S=1000, 8-bit    joint=5.03e-03 diag-only=1.06e-02 crb=0.004774673824135441
+B low cluster ramp (classical ref.)  S=100000, 8-bit  joint=9.63e-04 diag-only=2.05e-03 crb=0.0009585727471269112
+B low cluster ramp (classical ref.)  S=inf, 8-bit     joint=7.99e-04 diag-only=1.75e-03 crb=0.0008258483931214548
+B two-sided   cos (n=1, GAF)         S=1000           joint=1.16e-02 diag-only=1.69e-02 crb=0.007343130710225194
+B two-sided   cos (n=1, GAF)         S=100000         joint=1.16e-03 diag-only=1.59e-03 crb=0.0007343130710225195
+B two-sided   cos (n=1, GAF)         S=1000, 8-bit    joint=1.17e-02 diag-only=2.13e-02 crb=0.008216573567734817
+B two-sided   cos (n=1, GAF)         S=100000, 8-bit  joint=1.61e-03 diag-only=1.54e-02 crb=0.0016134694908192843
+B two-sided   cos (n=1, GAF)         S=inf, 8-bit     joint=1.15e-03 diag-only=1.52e-02 crb=0.0011740189073895018
+B two-sided   g2                     S=1000           joint=9.86e-03 diag-only=1.51e-02 crb=0.008752337451839547
+B two-sided   g2                     S=100000         joint=1.01e-03 diag-only=1.53e-03 crb=0.0008752337451839548
+B two-sided   g2                     S=1000, 8-bit    joint=9.91e-03 diag-only=1.52e-02 crb=0.008821472366479491
+B two-sided   g2                     S=100000, 8-bit  joint=1.44e-03 diag-only=2.54e-03 crb=0.0013756940892722975
+B two-sided   g2                     S=inf, 8-bit     joint=1.00e-03 diag-only=2.01e-03 crb=0.0010066555886178022
+B two-sided   g8                     S=1000           joint=8.33e-03 diag-only=1.24e-02 crb=0.006870552059904415
+B two-sided   g8                     S=100000         joint=8.28e-04 diag-only=1.24e-03 crb=0.0006870552059904415
+B two-sided   g8                     S=1000, 8-bit    joint=8.25e-03 diag-only=1.28e-02 crb=0.006933831362031345
+B two-sided   g8                     S=100000, 8-bit  joint=1.18e-03 diag-only=2.16e-03 crb=0.0011208543051824474
+B two-sided   g8                     S=inf, 8-bit     joint=8.46e-04 diag-only=1.76e-03 crb=0.0008284557858436248
+B two-sided   g32                    S=1000           joint=8.13e-03 diag-only=1.11e-02 crb=0.006114839751240618
+B two-sided   g32                    S=100000         joint=8.19e-04 diag-only=1.13e-03 crb=0.0006114839751240618
+B two-sided   g32                    S=1000, 8-bit    joint=8.22e-03 diag-only=1.10e-02 crb=0.006195628084680757
+B two-sided   g32                    S=100000, 8-bit  joint=1.17e-03 diag-only=2.08e-03 crb=0.0010970013409434165
+B two-sided   g32                    S=inf, 8-bit     joint=8.09e-04 diag-only=1.74e-03 crb=0.0008294880882300154
+B two-sided   ramp (classical ref.)  S=1000           joint=8.08e-03 diag-only=1.05e-02 crb=0.005653915233533829
+B two-sided   ramp (classical ref.)  S=100000         joint=8.10e-04 diag-only=1.04e-03 crb=0.0005653915233533829
+B two-sided   ramp (classical ref.)  S=1000, 8-bit    joint=8.08e-03 diag-only=1.06e-02 crb=0.0057502030576794035
+B two-sided   ramp (classical ref.)  S=100000, 8-bit  joint=1.17e-03 diag-only=2.05e-03 crb=0.0010798458352504134
+B two-sided   ramp (classical ref.)  S=inf, 8-bit     joint=8.07e-04 diag-only=1.75e-03 crb=0.0008258483931214548
+part B done (73s)

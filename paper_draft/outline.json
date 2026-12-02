@@ -1,0 +1,324 @@
+{
+    "plotting_plan": [
+        {
+            "figure_id": "fig_framework_gram_encoding_to_extremal_problem",
+            "title": "From Gram Encoding to a Semi-Infinite Linear Program",
+            "plot_type": "diagram",
+            "data_source": "idea.md",
+            "objective": "Pipeline diagram. (i) The feature vector a with a_i in [0, pi/2] is turned into an image with pixels G_ij = g(a_i + a_j), where x = a_i + a_j lies in [0, pi]. (ii) g is the expectation value of an n-repetition single-qubit re-uploading circuit with the gate e^{-ixZ/2}. (iii) The realisable class is identified with real trig polynomials of degree <= n and sup_R |g| <= 1, via the spectrum characterisation, the single-qubit expressivity lemma and Fejer-Riesz. (iv) The result is an LP: maximise m subject to g' >= m on [0, pi] and |g| <= 1 on all of R. A side annotation shows the classical ramp bound mu <= 2/pi and the shot-noise error scaling 1/(mu sqrt(S)).",
+            "aspect_ratio": "16:9"
+        },
+        {
+            "figure_id": "fig_invertibility_ratio_vs_repetitions",
+            "title": "Fraction of Classical Invertibility Retained vs. Number of Repetitions",
+            "plot_type": "plot",
+            "data_source": "experimental_log.md",
+            "objective": "Line chart (log-scaled x-axis, n from 1 to 256) of mu_n / (2/pi). It uses the small-n LP values (n = 1..8, with mu_1 = 0 and mu_2 = 0.454167 marked as the exact proved optimum) and the high-precision cutting-plane values for n = 8..256, reaching 0.99824 at n = 256. A horizontal line marks the classical ramp limit of 1. The plot shows that the circuit approaches the classical optimum but with a nontrivial deficit. The period-3 stall at n = 4, 7, 10 is highlighted in an inset or with annotations.",
+            "aspect_ratio": "4:3"
+        },
+        {
+            "figure_id": "fig_rate_ndelta_fits_and_heldout_tests",
+            "title": "Scaled Deficit n*delta_n with Fitted Asymptotic Forms and Held-Out Points",
+            "plot_type": "plot",
+            "data_source": "experimental_log.md",
+            "objective": "Scatter plus line chart of n*delta_n against n (log x-axis) for the converged LP values (n = 16..256, excluding n = 192). It overlays the four fitted forms: (A) a + b/ln n, (B) 1/(a + b ln n), (C) c n^{-p}, (D) a + b/sqrt(n). The held-out points at n = 160 (observed 0.3020) and n = 256 (observed 0.2881) are marked, together with each form's prediction (A 0.3095/0.2993, B 0.3036/0.2907, C 0.3016/0.2876, D 0.3093/0.2997). The figure shows that both Theta(1/n) forms (A, D) miss by about 0.011, roughly 3x the rms, while B and C track the data. This is NUMERICAL evidence for the conjecture delta_n = o(1/n).",
+            "aspect_ratio": "4:3"
+        },
+        {
+            "figure_id": "fig_bounds_loglog_deficit_proven_envelopes",
+            "title": "Deficit delta_n with Proven Upper and Lower Bounds",
+            "plot_type": "plot",
+            "data_source": "experimental_log.md",
+            "objective": "Log-log line chart of delta_n = 2/pi - mu_n against n. It shows the numerically computed deficit, the proven lower bound delta_n >= mu_n^2/(pi n^2) >= 0.0656/n^2 (Bernstein-Szeg\u0151 argument), and the explicit Jackson-kernel upper-bound construction (r = 2, w = 0.5, tau optimised) with deficits 0.18931, 0.12928, 0.08139, 0.04836, 0.02753, 0.01539, 0.00864 for n = 8, 16, ..., 512. Reference slopes for 1/n and 1/n^2 are included. The plot makes the gap between the proven bounds (1/n^2 <~ delta_n <~ n^{-1+eps}) and the true behaviour explicit.",
+            "aspect_ratio": "1:1"
+        },
+        {
+            "figure_id": "fig_extremizer_structure_and_corner_zoom",
+            "title": "Structure of Optimal Encoders: g_2, g_32 and Corner Zoom",
+            "plot_type": "plot",
+            "data_source": "experimental_log.md",
+            "objective": "Multi-panel line chart (3 panels). Panel 1 shows the exact optimiser g_2(x) = -2 mu_2 cos x + (mu_2/2) sin 2x with its touching points |g_2| = 1 at u = +/-u* (u* ~ 1.94553). Panel 2 shows g_32 over a full period, with the slope-constrained half-period and the full-amplitude +/-1 oscillation on the return arc. Panel 3 is a zoom at the corner u = pi/2 for n = 32, 64, 128, showing the drop from about 1 to about -1 within about 9/n. Together they visualise how extremizers exploit the free return half-period.",
+            "aspect_ratio": "16:9"
+        },
+        {
+            "figure_id": "fig_ablation_return_arc_nonnegativity_constraint",
+            "title": "Mechanism Test: Effect of Forbidding the Negative Swing on the Return Arc",
+            "plot_type": "plot",
+            "data_source": "experimental_log.md",
+            "objective": "Line chart of n*delta_n against n (n = 8, 16, 32, 48, 64, 96) for the unconstrained LP (0.4088, 0.3779, 0.3579, 0.3374, 0.3323, 0.3192) versus the LP with the extra constraint g >= 0 on the return arc (0.4217, 0.4038, 0.3811, 0.3709, 0.3608, 0.3430). The gap of about 0.025 and the continued decrease of both curves show that the swing is NOT the cause of the o(1/n) behaviour.",
+            "aspect_ratio": "4:3"
+        },
+        {
+            "figure_id": "fig_stretched_interval_dual_and_corner_scaling",
+            "title": "Why Corner-Local Dual Arguments Give Only a 1/n^2 Rate",
+            "plot_type": "plot",
+            "data_source": "experimental_log.md",
+            "objective": "Two-panel log-log chart. Left: the stretched-interval dual quantity b_n - pi/2 (0.568, 0.311, 0.200, 0.140, 0.104, 0.0639, 0.0314, 0.0187, 0.0088, 0.0051, 0.0023 for n = 2, 3, 4, 5, 6, 8, 12, 16, 24, 32, 48) with a 1/n^2 reference line. Right: the corner value n(1 - g_n(pi/2)) = 0.385, 0.376, 0.368, 0.324 for n = 16, 32, 64, 128. The panels show that the dual bound mu_n <= 1/b_n decays at the 1/n^2 rate, so a better rate must couple the corner to the return region.",
+            "aspect_ratio": "3:2"
+        }
+    ],
+    "intro_related_work_plan": {
+        "introduction_strategy": {
+            "hook_hypothesis": "Data re-uploading circuits (single-qubit and few-qubit) are a widely studied model family for quantum machine learning. Their output is a trigonometric polynomial in the data whose degree is set by the number of encoding repetitions. Quantum-inspired 'Gram encodings' use such circuits to turn feature vectors into images with pixels g(a_i + a_j), so how faithfully the encoding can be inverted is a design question.",
+            "problem_gap_hypothesis": "The gap, scoped strictly to the simulation-only setting of experimental_log.md (one-qubit pixel map, data range a_i in [0, pi/2], sums in [0, pi], n <= 256 repetitions, no hardware and no advantage claim), is that nobody has quantified how much stable invertibility (the invertibility modulus mu, the reciprocal of the Lipschitz constant of g^{-1}) a circuit with n encoding repetitions loses relative to the classical affine ramp bound 2/pi. The asymptotic deficit rate is unresolved. Only 1/n^2 <~ delta_n <~ n^{-1+eps} is proved, and the numerics suggest o(1/n), contradicting a natural Theta(1/n) guess. Do not claim generalisation to multi-qubit circuits, other encoding gates, trained downstream models, or noisy or hardware settings.",
+            "search_directions": [
+                "Find papers establishing why input-encoding design and expressivity limits matter in variational quantum machine learning (frequency spectrum of data re-uploading models, limits of encoding-defined function classes, shot-noise and measurement-cost constraints).",
+                "Find papers on quantum-inspired or classical-simulable encodings that map tabular or feature data to images (Gram-matrix, pairwise-sum or Gramian angular field encodings) and on invertibility, reconstruction or conditioning requirements for such encodings.",
+                "Search for survey or review papers on quantum machine learning with parameterised circuits, on data encoding strategies, and on quantum signal processing / quantum singular value transformation.",
+                "Identify the foundational papers establishing (a) the Fourier-series view of data re-uploading circuits, (b) data re-uploading as a universal single-qubit classifier or approximant, and (c) quantum signal processing and its polynomial characterisation of single-qubit unitaries.",
+                "Find general references on the Lipschitz constant of an inverse map and its role in measurement-noise propagation, i.e. how estimation error in x scales as 1/(mu sqrt(S)) with S shots."
+            ],
+            "citation_candidates": [
+                "Yu2022PowerLimitations",
+                "Prezsalinas2021OneQubit",
+                "Low2016HamiltonianSimulation"
+            ]
+        },
+        "related_work_strategy": {
+            "overview": "Related Work covers technical neighbours only, in four clusters that precede or compete with the framing of this paper: (1) Fourier-analytic and expressivity characterisations of re-uploading circuits, (2) single-qubit realisability via quantum signal processing, (3) classical extremal inequalities for bounded trigonometric polynomials (the tools behind the proven bounds), and (4) monotone and one-sided extremal approximation. Do NOT search for new competitor or baseline methods beyond those named in the provided materials; there are no benchmark baselines to beat, since all results are exact or high-precision LP computations. Restrict searches to publications up to 2026-11 (no later). Keep this literature disjoint from the Introduction's surveys and foundational context by focusing on technical statements, theorems and their exact assumptions.",
+            "subsections": [
+                {
+                    "subsection_title": "2.1 Fourier and Expressivity Analyses of Data Re-uploading Circuits",
+                    "methodology_cluster": "Spectrum-based expressivity analysis of data-encoding quantum models",
+                    "sota_investigation_mission": "Find recent work (2020-2026-11) on the frequency spectrum of re-uploading circuits, the effect of the number and type of encoding gates on the realisable Fourier coefficients, and universality or approximation results for single-qubit re-uploading models. Starting points: Schuld-Sweke-Meyer (2021), Perez-Salinas et al. (2020, 2021). Determine what these works claim about which coefficient vectors are reachable and what they say about function ranges, bounded outputs and data scaling.",
+                    "limitation_hypothesis": "These analyses characterise the spectrum {-n,...,n} but do not say that every coefficient vector is reachable, and they do not study operational quantities such as stable invertibility of the output map on a bounded data range. They give approximation or universality statements rather than sharp, quantitative extremal constants.",
+                    "limitation_search_queries": [
+                        "Fourier coefficients of re-uploading quantum models not arbitrary reachable coefficient set",
+                        "data re-uploading single-qubit universal approximant limitations bounded output |f| <= 1",
+                        "effect of data scaling and encoding range on re-uploading circuit expressivity",
+                        "quantum model Fourier spectrum degree equals number of encoding gates serial versus parallel"
+                    ],
+                    "bridge_to_our_method": "We combine the spectrum characterisation with an exact realisability lemma and Fejer-Riesz factorisation to show the realisable class is exactly {real trig polynomials of degree <= n, sup_R |g| <= 1}. This turns an operational invertibility question into a well-posed extremal problem with exact (n = 2) and high-precision (n <= 256) answers.",
+                    "citation_candidates": [
+                        "Topel2026OvercomingFourier",
+                        "Wach2023DataReuploading"
+                    ]
+                },
+                {
+                    "subsection_title": "2.2 Single-Qubit Realisability via Quantum Signal Processing",
+                    "methodology_cluster": "Quantum signal processing and polynomial characterisation of single-qubit circuits",
+                    "sota_investigation_mission": "Find the papers giving the exact polynomial conditions on single-qubit unitaries built from interleaved signal and trainable rotations (Yu et al. 2022, Haah 2019, Gilyen et al. 2019 and the original quantum signal processing work), including parity, degree, the |P|^2+|Q|^2 = 1 constraint and the layer-peeling construction. Note how the lemma is numbered across versions, which the log warns about.",
+                    "limitation_hypothesis": "These results give necessary and sufficient polynomial conditions, but they are not used to optimise operational properties such as the minimum slope of the expectation value over a half-period. They state the sup bound only on the unit circle or on R, and leave the consequences for monotone or invertible encodings unexamined.",
+                    "limitation_search_queries": [
+                        "single-qubit native quantum neural network expressivity polynomial conditions Fejer-Riesz",
+                        "quantum signal processing achievable polynomials |P| <= 1 characterisation layer peeling",
+                        "single-qubit expectation value achievable trigonometric polynomials sup bound",
+                        "monotonic or invertible response function quantum signal processing design"
+                    ],
+                    "bridge_to_our_method": "We use the lemma plus Fejer-Riesz to prove exact realisability of every bounded real trig polynomial of degree <= n, with constructive layer peeling. Optimising the minimum slope over a half-period then becomes a semi-infinite LP.",
+                    "citation_candidates": [
+                        "Dong2022InfiniteQuantum",
+                        "Gilyn2018QuantumSingular"
+                    ]
+                },
+                {
+                    "subsection_title": "2.3 Extremal Inequalities for Bounded Trigonometric Polynomials",
+                    "methodology_cluster": "Bernstein-Szeg\u0151, Videnskii and Jackson-kernel techniques",
+                    "sota_investigation_mission": "Find the classical statements and modern treatments of Bernstein's inequality, the Bernstein-Szeg\u0151 inequality g'^2 + n^2 g^2 <= n^2 ||g||^2, Videnskii-type inequalities, and Jackson kernels (including generalised kernels proportional to (sin(Nt/2)/sin(t/2))^{2r} and their tail-mass estimates). Also find the Lukacs representation of nonnegative polynomials on an arc, which the log flags as 'citation to be checked'.",
+                    "limitation_hypothesis": "These tools give global or corner-local derivative and approximation bounds, which in our setting yield only a 1/n^2 lower bound on the deficit (Bernstein-Szeg\u0151) and near-1/n upper bounds with a poor constant (Jackson). They do not couple the behaviour near the data-interval corners to the free return half-period.",
+                    "limitation_search_queries": [
+                        "Bernstein-Szeg\u0151 inequality trigonometric polynomial derivative bound sharp",
+                        "Videnskii inequality trigonometric polynomials on an interval",
+                        "generalised Jackson kernel tail estimate degree r(N-1) trigonometric approximation",
+                        "Lukacs theorem representation nonnegative trigonometric polynomial on an arc Toeplitz positive semidefinite"
+                    ],
+                    "bridge_to_our_method": "We use Bernstein-Szeg\u0151 for the proven lower bound delta_n >= mu_n^2/(pi n^2) and a Jackson-kernel construction for the proven upper bound O(n^{-(2r-1)/(2r)}). We then show numerically and via the stretched-interval dual why such corner-local arguments cannot go beyond 1/n^2, and we state the sharp rate as an open problem.",
+                    "citation_candidates": [
+                        "Jordo2013JacksonKernels"
+                    ]
+                },
+                {
+                    "subsection_title": "2.4 One-Sided and Monotone Extremal Approximation",
+                    "methodology_cluster": "Beurling-Selberg extremal problems and monotone trigonometric approximation",
+                    "sota_investigation_mission": "Find the Beurling-Selberg one-sided extremal problems and their extensions (Vaaler, Carneiro-Vaaler, Littmann, Carneiro-Littmann) and results on monotone or shape-preserving trigonometric approximation (Leviatan-Sidon). Verify whether any work studies maximising the minimum derivative on a half-period subject to a global sup-norm bound for trig polynomials.",
+                    "limitation_hypothesis": "These problems impose one-sided or shape constraints but with different objectives and constraint sets (majorants/minorants of a fixed function, or approximation of a monotone function). To our knowledge none addresses maximising min g' on a half-period under ||g||_inf <= 1 with a free return half-period.",
+                    "limitation_search_queries": [
+                        "maximise minimum derivative trigonometric polynomial sup norm constraint half period",
+                        "monotone trigonometric polynomial approximation of sawtooth or ramp on half period",
+                        "extremal trigonometric polynomials one-sided approximation Beurling-Selberg exponential type to polynomial degree",
+                        "shape-preserving approximation trigonometric polynomials Lipschitz inverse"
+                    ],
+                    "bridge_to_our_method": "Our problem is a new extremal problem in this tradition. The extremizers saturate |g| = 1 across the free return arc, which distinguishes it from ramp approximation by Fourier series and from classical one-sided approximation.",
+                    "citation_candidates": [
+                        "Carneiro2008SomeExtremal",
+                        "Carneiro2011BandlimitedApproximations"
+                    ]
+                }
+            ]
+        }
+    },
+    "section_plan": [
+        {
+            "section_title": "Abstract",
+            "subsections": [
+                {
+                    "subsection_title": "Abstract Content",
+                    "content_bullets": [
+                        "One paragraph only. State the setting: Gram encodings with pixels g(a_i + a_j), a_i in [0, pi/2], and g the expectation value of a single-qubit data re-uploading circuit with n repetitions. Say that stable invertibility is quantified by the invertibility modulus mu(g), with shot-noise error ~ 1/(mu sqrt(S)).",
+                        "State the question: how large is the deficit delta_n = 2/pi - mu_n relative to the classical ramp bound 2/pi as a function of n. Emphasise that this is a simulation-only characterisation of a design constraint and makes no quantum-advantage claim.",
+                        "Summarise the proved results (keep the PROVED/DERIVED/NUMERICAL/CONJECTURE labels from experimental_log.md): exact realisable class {real trig polynomials of degree <= n, sup_R |g| <= 1}; mu_1 = 0; mu_2 = 2*sqrt(2)/(3^{1/4}(3+sqrt(3))) ~ 0.45417 (71.3% of 2/pi) with an LP-dual certificate; 1/n^2 <~ delta_n <~ n^{-1+eps}.",
+                        "Summarise the numerical results: cutting-plane LP for n <= 256 with brackets of about 1e-7, reaching mu_256/(2/pi) = 0.99824; held-out tests contradict Theta(1/n) and suggest delta_n = o(1/n), possibly about 1/(n log n). State clearly that this is a conjecture, not a theorem, and that the exact rate is open."
+                    ],
+                    "citation_candidates": []
+                }
+            ]
+        },
+        {
+            "section_title": "3. Methodology",
+            "subsections": [
+                {
+                    "subsection_title": "3.1 Problem Formulation: Gram Encodings and the Invertibility Modulus",
+                    "content_bullets": [
+                        "Define the Gram encoding G_ij = g(a_i + a_j) with a_i in [0, pi/2], so x in [0, pi], following the Problem statement of idea.md.",
+                        "Define mu(g) = ess inf_{[0,pi]} |g'| if g is injective and 0 otherwise. Note from experimental_log.md Sec. 1 that for C^1 g this reduces to min|g'|, because min|g'| > 0 forces one sign of g'. Interpret 1/mu as the Lipschitz constant of g^{-1} and the recovery error as ~ 1/(mu sqrt(S)).",
+                        "Define mu_n = sup mu(g) over circuit-realisable g, and delta_n = 2/pi - mu_n.",
+                        "State the classical ramp bound mu <= 2/pi for |g| <= 1, attained by g(x) = -1 + 2x/pi (Sec. 1 of the log), as the reference point.",
+                        "Motivate the shot-cost ratio (2/pi / mu_n)^2 ~ 1 + pi*delta_n as the operational consequence (log Sec. 11.4), stated as a heuristic derived from the scaling and not as a measured result."
+                    ],
+                    "citation_candidates": []
+                },
+                {
+                    "subsection_title": "3.2 Exact Characterisation of the Realisable Class",
+                    "content_bullets": [
+                        "State the spectrum result: n Pauli encodings e^{-ixZ/2} give frequencies {-n,...,n} with c_{-w} = conj(c_w) (log Sec. 2, Schuld-Sweke-Meyer Eq. 25 and the serial-equals-parallel remark). Note explicitly that this paper does not by itself claim that every coefficient vector is reachable.",
+                        "State the exact single-qubit expressivity lemma (Yu et al., 'WZW' ansatz): parameters exist iff U = [[P, -Q],[Q*, P*]] with P, Q in C[e^{+/-ix/2}], deg <= L, parity L mod 2, |P|^2 + |Q|^2 = 1. Mention that lemma numbering differs between versions.",
+                        "Derive, using the combination argument from log Sec. 2: (1+g)/2 >= 0 has degree n; Fejer-Riesz gives (1+g)/2 = |h(e^{ix})|^2 with deg h <= n; set P = e^{-inx/2} h; then <Z> = 2|P|^2 - 1 = g exactly. Conclude that the realisable class is exactly {deg <= n, sup_R |g| <= 1}, and that the bound must hold on all of R and not only on [0, pi]. Label this DERIVED, by derivation from the cited lemmas.",
+                        "Describe the constructive layer-peeling procedure (the inductive proof of Yu et al.) that yields circuit parameters, and note that explicit circuits for g_2 and g_3 have not yet been simulated (open problem 3)."
+                    ],
+                    "citation_candidates": []
+                },
+                {
+                    "subsection_title": "3.3 Reduction to a Semi-Infinite Linear Program",
+                    "content_bullets": [
+                        "Use the centred variable u = x - pi/2 and I = [-pi/2, pi/2]. Show the WLOG oddness reduction g(u) = sum_k b_k sin(ku) by symmetrising g(u) -> (g(u) - g(-u))/2, which preserves both constraints (log Sec. 1).",
+                        "Write the LP in b_1..b_n: maximise m subject to g'(u) >= m on I and |g(u)| <= 1 on [0, pi] (the full period by oddness). Describe it as semi-infinite because the constraints range over a continuum.",
+                        "Explain why this is not 'approximate a ramp by a Fourier series': the slope constraint applies only on half the period, the sup bound applies everywhere, and the return half-period is free (idea.md, Core idea 3).",
+                        "Define the LP dual: slope-weight measure lambda on I and bound-weight measure nu on the constraint points, such that any feasible g satisfies m <= certificate value. Use this in Sec. 3.4 and in the appendix."
+                    ],
+                    "citation_candidates": []
+                },
+                {
+                    "subsection_title": "3.4 Proved Results: Degree-1 Impossibility and the Exact Optimum for n = 2",
+                    "content_bullets": [
+                        "Proposition (PROVED): for g = c + a cos x + b sin x, g' = -R sin(x - phi) has zeros pi apart, so every closed interval of length pi contains one, hence mu_1 = 0. Include the remark that this is a boundary effect of the data range: for sums filling [0, L] with L < pi, g = sin(x - L/2) gives mu = cos(L/2) > 0, and a single gate e^{-ixZ/4} gives mu = 1/(2*sqrt(2)) ~ 0.354 (56% of 2/pi).",
+                        "Theorem (PROVED): mu_2 = 2*sqrt(2)/(3^{1/4}(3 + sqrt(3))) ~ 0.4541667 (71.3% of 2/pi). Give the optimiser g_2(x) = -2 mu_2 cos x + (mu_2/2) sin 2x, with minimal slope at x = 0, pi/2, pi and |g_2| touching 1 at u = +/-u* where cos u* = (1 - sqrt(3))/2.",
+                        "Give the dual certificate from log Sec. 4: s* = sin u*, nu = 1/(2 s*(2 - c*)), lambda_0 = 1/(2 - c*) ~ 0.42265, lambda_+/- = (1 - lambda_0)/2 ~ 0.28868 >= 0, with the identity lambda_0 g'(0) + lambda_+/-(g'(pi/2) + g'(-pi/2)) = nu(g(u*) - g(-u*)) for all g of degree <= 2. Conclude m <= 2*nu = mu_2.",
+                        "Mention the primal check (sup|g_2| = 1.000000, min slope 0.4541667) and the monotonicity mu_n >= mu_2 for n >= 2, which follows because the degree classes are nested."
+                    ],
+                    "citation_candidates": []
+                },
+                {
+                    "subsection_title": "3.5 Rigorous Bounds on the Deficit Rate",
+                    "content_bullets": [
+                        "Lower bound (PROVED): delta_n >= mu_n^2/(pi n^2) >= 0.0656/n^2 for n >= 2. Give the Bernstein-Szeg\u0151 step g'^2 + n^2 g^2 <= n^2 ||g||^2, which forces |g(+/-pi/2)| <= sqrt(1 - m^2/n^2), followed by m*pi <= integral over I of g' = g(pi/2) - g(-pi/2) <= 2 - m^2/n^2.",
+                        "Upper bound (PROVED): delta_n <= C_r n^{-(2r-1)/(2r)} for every r >= 2. Describe f as the odd 2*pi-periodic trapezoid (slope 1/b on [-b, b] with b = pi/2 + tau, flat at +/-1, linear fall on [pi - w, pi + w]), convolved with the generalised Jackson kernel J proportional to (sin(Nt/2)/sin(t/2))^{2r} (nonnegative, mass 1, degree r(N-1) <= n, tail mass T(tau) <= C (N tau)^{1-2r}).",
+                        "Show g = f * J satisfies |g| <= 1 and g' >= (1/b)(1 - T(tau)) - (1/w) T(pi/2 - w) on I. Choose tau = A/N with A = N^{1/(2r)} to obtain the rate.",
+                        "Summarise: 1/n^2 <~ delta_n <~ n^{-1+eps}. Note that the construction is feasible but far from optimal (numerical deficits 0.18931 ... 0.00864 for n = 8 ... 512).",
+                        "Be explicit that the Theta(1/n) guess is neither proved nor supported, and that the exact rate is open."
+                    ],
+                    "citation_candidates": []
+                },
+                {
+                    "subsection_title": "3.6 Numerical Method: Cutting-Plane LP with Certified Brackets",
+                    "content_bullets": [
+                        "Describe the symmetry-reduced LP in b_1..b_n and the cutting-plane loop in log Sec. 6: solve on the active point set; locate the true minima of g' on [0, pi/2] and extrema of g on [0, pi] by fine grid plus Newton polishing; add them; repeat until upper - lower < 1e-9.",
+                        "Define the bracket: 'upper' is the LP value on the finite point set (a valid upper bound); 'lower' is (true min slope)/(true sup) of the LP solution, which is feasible after normalisation. State that this yields certified brackets of about 1e-7 for n <= 256 (as in the table), and that n = 192 hit the iteration cap and is excluded.",
+                        "State the software stack as reported: Python 3.12, NumPy 2.5, SciPy 1.18 with the HiGHS LP solver, and mpmath for 80-digit arithmetic. All experiments are classical simulations."
+                    ],
+                    "citation_candidates": []
+                }
+            ]
+        },
+        {
+            "section_title": "4. Experiments",
+            "subsections": [
+                {
+                    "subsection_title": "4.1 Experimental Setup and Evaluation Quantities",
+                    "content_bullets": [
+                        "State that there are no datasets, trained models, or hardware: all results are exact or high-precision LP computations of mu_n for n <= 256, carried out in classical simulation with the solvers listed in Sec. 3.6.",
+                        "Define the evaluation quantities: mu_n, the ratio mu_n/(2/pi), the deficit delta_n, and the scaled deficit n*delta_n. Give the classical reference value 2/pi ~ 0.636620.",
+                        "Define the fitted forms (A) a + b/ln n, (B) 1/(a + b ln n), (C) c n^{-p}, (D) a + b/sqrt(n), the fitting range 16 <= n <= 128, and the held-out protocol (fit on n <= 128, predict n = 160; fit on n <= 160, predict n = 256), with rms ~ 0.0035-0.0045, limited by the period-3 wobble of about +/-0.005.",
+                        "Repeat the label convention: PROVED / DERIVED / NUMERICAL / CONJECTURE, with labels never upgraded."
+                    ],
+                    "citation_candidates": []
+                },
+                {
+                    "subsection_title": "4.2 Main Results: Invertibility Modulus as a Function of Repetitions",
+                    "content_bullets": [
+                        "Present the small-n table (log Sec. 5): mu_n = 0, 0.454167, 0.517081, 0.518545, 0.551520, 0.574961, 0.575449, 0.585509 for n = 1..8, with ratios 0, 0.713, 0.812, 0.815, 0.866, 0.903, 0.904, 0.920. Highlight that n = 1 gives zero and n = 2 matches the proved closed form.",
+                        "Present the high-precision table (log Sec. 6) for n = 8 ... 256 with lower and upper brackets, n*delta_n, and runtime, for example mu_256 = 0.63549425 (lower) with ratio 0.99824 and n*delta_n = 0.288112. Show the plot of mu_n/(2/pi) against n.",
+                        "Describe the period-3 effect (NUMERICAL): gains from n-1 to n nearly stall at n = 4, 7, 10 (0.0015, 0.0005, 0.00001), i.e. n = 1 mod 3, with the pattern drifting for larger n (stalls at 15 and 18). Leave the explanation as an open problem.",
+                        "Note the shot-cost implication (heuristic): (2/pi / mu_n)^2 ~ 1 + pi*delta_n for large n. State that no comparison against rescaled encodings at equal gate count has been done."
+                    ],
+                    "citation_candidates": []
+                },
+                {
+                    "subsection_title": "4.3 Asymptotic Rate: Fits, Held-Out Tests and Proven Bounds",
+                    "content_bullets": [
+                        "Show the figure of n*delta_n against n with the four fitted forms and the held-out points. Report the held-out numbers for n = 160 (A 0.3095, B 0.3036, C 0.3016, D 0.3093; observed 0.3020) and n = 256 (A 0.2993, B 0.2907, C 0.2876, D 0.2997; observed 0.2881).",
+                        "Interpret: both Theta(1/n) forms miss by about 0.011 (about 3x rms), whereas B and C are close. Fitted values on all converged data: C gives p = 0.1006 and B gives a = 1.79, b = 0.299. B and C cannot be distinguished below n ~ 10^4. State CONJECTURE: delta_n = o(1/n), most plausibly delta_n = 1/(n log n), replacing an earlier Theta(1/n) conjecture that is now contradicted.",
+                        "Show the log-log plot of delta_n against the proved bounds (Sec. 3.5) and make explicit how wide the proven corridor 1/n^2 <~ delta_n <~ n^{-1+eps} is compared with the observed behaviour.",
+                        "State the limitations: the evidence is limited to n <= 256, the period-3 wobble limits the discrimination of fits, and the n = 192 run is excluded since it hit the iteration cap (bracket n*delta in [0.2964, 0.3167])."
+                    ],
+                    "citation_candidates": []
+                },
+                {
+                    "subsection_title": "4.4 Extremizer Structure and Why Corner-Local Proofs Fail",
+                    "content_bullets": [
+                        "Describe the extremizer structure (log Sec. 10): the corner value n(1 - g_n(pi/2)) = 0.385, 0.376, 0.368, 0.324 for n = 16, 32, 64, 128 (also falling); past the corner g_n drops from about 1 to about -1 within about 9/n (min g' ~ -0.95 n, near the Bernstein limit), then oscillates at full amplitude +/-1 across the return arc. Show g_2, g_32 and the corner zoom.",
+                        "Mechanism test: add g >= 0 on the return arc. Report n*delta = 0.4217, 0.4038, 0.3811, 0.3709, 0.3608, 0.3430 versus the unconstrained 0.4088, 0.3779, 0.3579, 0.3374, 0.3323, 0.3192 for n = 8, 16, 32, 48, 64, 96. The swing explains only about 0.025, and n*delta still decreases without it, so the swing is NOT the cause of the o(1/n) behaviour, and the cause remains open.",
+                        "Stretched-interval dual (log Sec. 9): positive measure on I matching the first n moments of the uniform measure on [-b, b]; equivalent, via the Lukacs representation, to the Toeplitz matrix of cos(u)*1_{|u|<=b} being PSD; it implies mu_n <= 1/b_n. Report the 80-digit values b_n - pi/2 = 0.568, 0.311, 0.200, 0.140, 0.104, 0.0639, 0.0314, 0.0187, 0.0088, 0.0051, 0.0023 for n = 2, 3, 4, 5, 6, 8, 12, 16, 24, 32, 48, scaling like 1/n^2. Label the Lukacs citation as 'to be checked'.",
+                        "Describe the structure of the true LP dual for n = 4, 8, 16: slope weights are spread almost uniformly over I (atoms spaced about 5/n); bound weights are two dominant atoms at u ~ +/-(pi/2 + 1.1/n) plus small weights (about 1e-4) at return-arc touching points. Conclude that a proof of any rate better than 1/n^2 must couple the corners to the return region."
+                    ],
+                    "citation_candidates": []
+                }
+            ]
+        },
+        {
+            "section_title": "5. Conclusion",
+            "subsections": [
+                {
+                    "subsection_title": "5.1 Summary of Findings and Honest Status",
+                    "content_bullets": [
+                        "Recap the reduction of the invertibility question to an extremal problem on bounded trigonometric polynomials, and the proved results (mu_1 = 0, the exact mu_2, the 1/n^2 lower bound, the n^{-1+eps} upper bound), keeping the PROVED/DERIVED/NUMERICAL/CONJECTURE labels.",
+                        "Recap the numerical findings: mu_256/(2/pi) = 0.99824, the extremizer structure, and held-out tests that contradict Theta(1/n) and support o(1/n).",
+                        "State plainly that this is a simulation-only study with no quantum-advantage claim, and that the results apply to the single-qubit, serial re-uploading, data range [0, pi/2] setting."
+                    ],
+                    "citation_candidates": []
+                },
+                {
+                    "subsection_title": "5.2 Limitations and Open Problems",
+                    "content_bullets": [
+                        "List the open problems from log Sec. 11: (1) the rate of delta_n and whether it is 1/(n log n), including any lower bound better than 1/n^2; (2) closed forms or dual certificates for n = 3...8 and an explanation of the period-3 effect; (3) explicit circuits (Fejer-Riesz plus layer peeling) for g_2 and g_3, verified in simulation; (4) shot-cost comparison with rescaled encodings at equal gate count; (5) joint recovery of all a_i from the d^2 Gram pixels, which may be better conditioned than per-pixel inversion.",
+                        "Note scope limits: no hardware, no noise, no downstream model, no multi-qubit circuits, and the numerics cover only n <= 256 with a period-3 wobble that limits discrimination between candidate rates."
+                    ],
+                    "citation_candidates": []
+                }
+            ]
+        },
+        {
+            "section_title": "Appendix",
+            "subsections": [
+                {
+                    "subsection_title": "A. Proof Details for the Proved Statements",
+                    "content_bullets": [
+                        "Full proof of the degree-1 proposition and the L < pi remark, including the single-gate e^{-ixZ/4} example (mu = 1/(2*sqrt(2))).",
+                        "Full verification of the n = 2 theorem: derive g_2, the touching point u*, and the dual identity on a basis of degree <= 2 odd polynomials, with the numerical sanity check (random-test violation 6.7e-16).",
+                        "Full proof of the lower bound via Bernstein-Szeg\u0151 and the Jackson-kernel upper bound, with the constants and the choice tau = A/N, A = N^{1/(2r)}, from log Sec. 8."
+                    ],
+                    "citation_candidates": []
+                },
+                {
+                    "subsection_title": "B. Additional Numerical Details and Reproducibility",
+                    "content_bullets": [
+                        "Full table of high-precision results including runtimes (log Sec. 6), the cutting-plane stopping criterion (upper - lower < 1e-9), the discretisation of the small-n LP (agreement to about 1e-6), and the exclusion of n = 192.",
+                        "Fit details for forms A-D, including all coefficients and rms values that the log reports, and the exact held-out prediction table.",
+                        "Details of the 80-digit computation of b_n - pi/2, the extremizer coefficient tables if available, and the scripts named in the log (lp_cutting.py, make_figures.py), described without any identifying information.",
+                        "Optional reproducibility statement (max 1 page, outside the page limit) pointing to the proofs and scripts."
+                    ],
+                    "citation_candidates": []
+                }
+            ]
+        }
+    ]
+}

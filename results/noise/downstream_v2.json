@@ -1,0 +1,877 @@
+[
+ {
+  "band": "edge",
+  "map": "cos",
+  "noise": "8-bit",
+  "seed": 0,
+  "acc": 0.597000002861023
+ },
+ {
+  "band": "edge",
+  "map": "cos",
+  "noise": "8-bit",
+  "seed": 3,
+  "acc": 0.6460000276565552
+ },
+ {
+  "band": "edge",
+  "map": "cos",
+  "noise": "8-bit",
+  "seed": 2,
+  "acc": 0.6420000195503235
+ },
+ {
+  "band": "edge",
+  "map": "cos",
+  "noise": "8-bit",
+  "seed": 1,
+  "acc": 0.6380000114440918
+ },
+ {
+  "band": "edge",
+  "map": "rescaled",
+  "noise": "8-bit",
+  "seed": 0,
+  "acc": 0.8634999990463257
+ },
+ {
+  "band": "edge",
+  "map": "rescaled",
+  "noise": "8-bit",
+  "seed": 2,
+  "acc": 0.8295000195503235
+ },
+ {
+  "band": "edge",
+  "map": "cos",
+  "noise": "8-bit",
+  "seed": 4,
+  "acc": 0.6299999952316284
+ },
+ {
+  "band": "edge",
+  "map": "rescaled",
+  "noise": "8-bit",
+  "seed": 1,
+  "acc": 0.8479999899864197
+ },
+ {
+  "band": "edge",
+  "map": "rescaled",
+  "noise": "8-bit",
+  "seed": 3,
+  "acc": 0.8690000176429749
+ },
+ {
+  "band": "edge",
+  "map": "rescaled",
+  "noise": "8-bit",
+  "seed": 4,
+  "acc": 0.8554999828338623
+ },
+ {
+  "band": "edge",
+  "map": "g2",
+  "noise": "8-bit",
+  "seed": 1,
+  "acc": 0.8830000162124634
+ },
+ {
+  "band": "edge",
+  "map": "g2",
+  "noise": "8-bit",
+  "seed": 0,
+  "acc": 0.890500009059906
+ },
+ {
+  "band": "edge",
+  "map": "g2",
+  "noise": "8-bit",
+  "seed": 2,
+  "acc": 0.8815000057220459
+ },
+ {
+  "band": "edge",
+  "map": "g2",
+  "noise": "8-bit",
+  "seed": 3,
+  "acc": 0.8924999833106995
+ },
+ {
+  "band": "edge",
+  "map": "g2",
+  "noise": "8-bit",
+  "seed": 4,
+  "acc": 0.8849999904632568
+ },
+ {
+  "band": "edge",
+  "map": "g8",
+  "noise": "8-bit",
+  "seed": 0,
+  "acc": 0.9355000257492065
+ },
+ {
+  "band": "edge",
+  "map": "g8",
+  "noise": "8-bit",
+  "seed": 1,
+  "acc": 0.9229999780654907
+ },
+ {
+  "band": "edge",
+  "map": "g8",
+  "noise": "8-bit",
+  "seed": 2,
+  "acc": 0.9075000286102295
+ },
+ {
+  "band": "edge",
+  "map": "g8",
+  "noise": "8-bit",
+  "seed": 3,
+  "acc": 0.9304999709129333
+ },
+ {
+  "band": "edge",
+  "map": "g8",
+  "noise": "8-bit",
+  "seed": 4,
+  "acc": 0.909500002861023
+ },
+ {
+  "band": "edge",
+  "map": "g32",
+  "noise": "8-bit",
+  "seed": 0,
+  "acc": 0.9275000095367432
+ },
+ {
+  "band": "edge",
+  "map": "g32",
+  "noise": "8-bit",
+  "seed": 1,
+  "acc": 0.921500027179718
+ },
+ {
+  "band": "edge",
+  "map": "g32",
+  "noise": "8-bit",
+  "seed": 2,
+  "acc": 0.9139999747276306
+ },
+ {
+  "band": "edge",
+  "map": "g32",
+  "noise": "8-bit",
+  "seed": 3,
+  "acc": 0.9160000085830688
+ },
+ {
+  "band": "edge",
+  "map": "g32",
+  "noise": "8-bit",
+  "seed": 4,
+  "acc": 0.909500002861023
+ },
+ {
+  "band": "edge",
+  "map": "cos",
+  "noise": "hw",
+  "seed": 0,
+  "acc": 0.6660000085830688
+ },
+ {
+  "band": "edge",
+  "map": "cos",
+  "noise": "hw",
+  "seed": 2,
+  "acc": 0.652999997138977
+ },
+ {
+  "band": "edge",
+  "map": "cos",
+  "noise": "hw",
+  "seed": 1,
+  "acc": 0.6614999771118164
+ },
+ {
+  "band": "edge",
+  "map": "cos",
+  "noise": "hw",
+  "seed": 3,
+  "acc": 0.7250000238418579
+ },
+ {
+  "band": "edge",
+  "map": "cos",
+  "noise": "hw",
+  "seed": 4,
+  "acc": 0.6909999847412109
+ },
+ {
+  "band": "edge",
+  "map": "rescaled",
+  "noise": "hw",
+  "seed": 0,
+  "acc": 0.8514999747276306
+ },
+ {
+  "band": "edge",
+  "map": "rescaled",
+  "noise": "hw",
+  "seed": 1,
+  "acc": 0.8180000185966492
+ },
+ {
+  "band": "edge",
+  "map": "rescaled",
+  "noise": "hw",
+  "seed": 2,
+  "acc": 0.8314999938011169
+ },
+ {
+  "band": "edge",
+  "map": "rescaled",
+  "noise": "hw",
+  "seed": 3,
+  "acc": 0.8579999804496765
+ },
+ {
+  "band": "edge",
+  "map": "rescaled",
+  "noise": "hw",
+  "seed": 4,
+  "acc": 0.8464999794960022
+ },
+ {
+  "band": "edge",
+  "map": "g2",
+  "noise": "hw",
+  "seed": 0,
+  "acc": 0.9409999847412109
+ },
+ {
+  "band": "edge",
+  "map": "g2",
+  "noise": "hw",
+  "seed": 1,
+  "acc": 0.9465000033378601
+ },
+ {
+  "band": "edge",
+  "map": "g2",
+  "noise": "hw",
+  "seed": 2,
+  "acc": 0.9284999966621399
+ },
+ {
+  "band": "edge",
+  "map": "g2",
+  "noise": "hw",
+  "seed": 3,
+  "acc": 0.9430000185966492
+ },
+ {
+  "band": "edge",
+  "map": "g2",
+  "noise": "hw",
+  "seed": 4,
+  "acc": 0.9390000104904175
+ },
+ {
+  "band": "edge",
+  "map": "g8",
+  "noise": "hw",
+  "seed": 0,
+  "acc": 0.968500018119812
+ },
+ {
+  "band": "edge",
+  "map": "g8",
+  "noise": "hw",
+  "seed": 1,
+  "acc": 0.9610000252723694
+ },
+ {
+  "band": "edge",
+  "map": "g8",
+  "noise": "hw",
+  "seed": 2,
+  "acc": 0.9605000019073486
+ },
+ {
+  "band": "edge",
+  "map": "g8",
+  "noise": "hw",
+  "seed": 3,
+  "acc": 0.9660000205039978
+ },
+ {
+  "band": "edge",
+  "map": "g8",
+  "noise": "hw",
+  "seed": 4,
+  "acc": 0.9664999842643738
+ },
+ {
+  "band": "edge",
+  "map": "g32",
+  "noise": "hw",
+  "seed": 0,
+  "acc": 0.9624999761581421
+ },
+ {
+  "band": "edge",
+  "map": "g32",
+  "noise": "hw",
+  "seed": 1,
+  "acc": 0.9509999752044678
+ },
+ {
+  "band": "edge",
+  "map": "g32",
+  "noise": "hw",
+  "seed": 2,
+  "acc": 0.953000009059906
+ },
+ {
+  "band": "edge",
+  "map": "g32",
+  "noise": "hw",
+  "seed": 3,
+  "acc": 0.9589999914169312
+ },
+ {
+  "band": "edge",
+  "map": "g32",
+  "noise": "hw",
+  "seed": 4,
+  "acc": 0.9409999847412109
+ },
+ {
+  "band": "mid",
+  "map": "cos",
+  "noise": "8-bit",
+  "seed": 0,
+  "acc": 0.9664999842643738
+ },
+ {
+  "band": "mid",
+  "map": "cos",
+  "noise": "8-bit",
+  "seed": 1,
+  "acc": 0.9645000100135803
+ },
+ {
+  "band": "mid",
+  "map": "cos",
+  "noise": "8-bit",
+  "seed": 2,
+  "acc": 0.9574999809265137
+ },
+ {
+  "band": "mid",
+  "map": "cos",
+  "noise": "8-bit",
+  "seed": 3,
+  "acc": 0.968500018119812
+ },
+ {
+  "band": "mid",
+  "map": "cos",
+  "noise": "8-bit",
+  "seed": 4,
+  "acc": 0.9545000195503235
+ },
+ {
+  "band": "mid",
+  "map": "rescaled",
+  "noise": "8-bit",
+  "seed": 0,
+  "acc": 0.9175000190734863
+ },
+ {
+  "band": "mid",
+  "map": "rescaled",
+  "noise": "8-bit",
+  "seed": 1,
+  "acc": 0.902999997138977
+ },
+ {
+  "band": "mid",
+  "map": "rescaled",
+  "noise": "8-bit",
+  "seed": 2,
+  "acc": 0.906499981880188
+ },
+ {
+  "band": "mid",
+  "map": "rescaled",
+  "noise": "8-bit",
+  "seed": 3,
+  "acc": 0.9125000238418579
+ },
+ {
+  "band": "mid",
+  "map": "rescaled",
+  "noise": "8-bit",
+  "seed": 4,
+  "acc": 0.8985000252723694
+ },
+ {
+  "band": "mid",
+  "map": "g2",
+  "noise": "8-bit",
+  "seed": 0,
+  "acc": 0.9254999756813049
+ },
+ {
+  "band": "mid",
+  "map": "g2",
+  "noise": "8-bit",
+  "seed": 1,
+  "acc": 0.9139999747276306
+ },
+ {
+  "band": "mid",
+  "map": "g2",
+  "noise": "8-bit",
+  "seed": 2,
+  "acc": 0.9035000205039978
+ },
+ {
+  "band": "mid",
+  "map": "g2",
+  "noise": "8-bit",
+  "seed": 4,
+  "acc": 0.9085000157356262
+ },
+ {
+  "band": "mid",
+  "map": "g2",
+  "noise": "8-bit",
+  "seed": 3,
+  "acc": 0.9179999828338623
+ },
+ {
+  "band": "mid",
+  "map": "g8",
+  "noise": "8-bit",
+  "seed": 0,
+  "acc": 0.9334999918937683
+ },
+ {
+  "band": "mid",
+  "map": "g8",
+  "noise": "8-bit",
+  "seed": 2,
+  "acc": 0.909500002861023
+ },
+ {
+  "band": "mid",
+  "map": "g8",
+  "noise": "8-bit",
+  "seed": 1,
+  "acc": 0.9235000014305115
+ },
+ {
+  "band": "mid",
+  "map": "g8",
+  "noise": "8-bit",
+  "seed": 3,
+  "acc": 0.925000011920929
+ },
+ {
+  "band": "mid",
+  "map": "g8",
+  "noise": "8-bit",
+  "seed": 4,
+  "acc": 0.921500027179718
+ },
+ {
+  "band": "mid",
+  "map": "g32",
+  "noise": "8-bit",
+  "seed": 0,
+  "acc": 0.9430000185966492
+ },
+ {
+  "band": "mid",
+  "map": "g32",
+  "noise": "8-bit",
+  "seed": 1,
+  "acc": 0.9350000023841858
+ },
+ {
+  "band": "mid",
+  "map": "g32",
+  "noise": "8-bit",
+  "seed": 2,
+  "acc": 0.9259999990463257
+ },
+ {
+  "band": "mid",
+  "map": "g32",
+  "noise": "8-bit",
+  "seed": 3,
+  "acc": 0.9380000233650208
+ },
+ {
+  "band": "mid",
+  "map": "g32",
+  "noise": "8-bit",
+  "seed": 4,
+  "acc": 0.9225000143051147
+ },
+ {
+  "band": "mid",
+  "map": "cos",
+  "noise": "hw",
+  "seed": 0,
+  "acc": 0.9614999890327454
+ },
+ {
+  "band": "mid",
+  "map": "cos",
+  "noise": "hw",
+  "seed": 1,
+  "acc": 0.9409999847412109
+ },
+ {
+  "band": "mid",
+  "map": "cos",
+  "noise": "hw",
+  "seed": 2,
+  "acc": 0.9524999856948853
+ },
+ {
+  "band": "mid",
+  "map": "cos",
+  "noise": "hw",
+  "seed": 3,
+  "acc": 0.953499972820282
+ },
+ {
+  "band": "mid",
+  "map": "cos",
+  "noise": "hw",
+  "seed": 4,
+  "acc": 0.9549999833106995
+ },
+ {
+  "band": "mid",
+  "map": "rescaled",
+  "noise": "hw",
+  "seed": 0,
+  "acc": 0.8665000200271606
+ },
+ {
+  "band": "mid",
+  "map": "rescaled",
+  "noise": "hw",
+  "seed": 1,
+  "acc": 0.8640000224113464
+ },
+ {
+  "band": "mid",
+  "map": "rescaled",
+  "noise": "hw",
+  "seed": 2,
+  "acc": 0.8709999918937683
+ },
+ {
+  "band": "mid",
+  "map": "rescaled",
+  "noise": "hw",
+  "seed": 3,
+  "acc": 0.8755000233650208
+ },
+ {
+  "band": "mid",
+  "map": "rescaled",
+  "noise": "hw",
+  "seed": 4,
+  "acc": 0.8700000047683716
+ },
+ {
+  "band": "mid",
+  "map": "g2",
+  "noise": "hw",
+  "seed": 0,
+  "acc": 0.8840000033378601
+ },
+ {
+  "band": "mid",
+  "map": "g2",
+  "noise": "hw",
+  "seed": 1,
+  "acc": 0.8774999976158142
+ },
+ {
+  "band": "mid",
+  "map": "g2",
+  "noise": "hw",
+  "seed": 2,
+  "acc": 0.8895000219345093
+ },
+ {
+  "band": "mid",
+  "map": "g2",
+  "noise": "hw",
+  "seed": 3,
+  "acc": 0.8790000081062317
+ },
+ {
+  "band": "mid",
+  "map": "g2",
+  "noise": "hw",
+  "seed": 4,
+  "acc": 0.8945000171661377
+ },
+ {
+  "band": "mid",
+  "map": "g8",
+  "noise": "hw",
+  "seed": 0,
+  "acc": 0.8930000066757202
+ },
+ {
+  "band": "mid",
+  "map": "g8",
+  "noise": "hw",
+  "seed": 1,
+  "acc": 0.9035000205039978
+ },
+ {
+  "band": "mid",
+  "map": "g8",
+  "noise": "hw",
+  "seed": 2,
+  "acc": 0.8820000290870667
+ },
+ {
+  "band": "mid",
+  "map": "g8",
+  "noise": "hw",
+  "seed": 3,
+  "acc": 0.8815000057220459
+ },
+ {
+  "band": "mid",
+  "map": "g8",
+  "noise": "hw",
+  "seed": 4,
+  "acc": 0.8889999985694885
+ },
+ {
+  "band": "mid",
+  "map": "g32",
+  "noise": "hw",
+  "seed": 0,
+  "acc": 0.8740000128746033
+ },
+ {
+  "band": "mid",
+  "map": "g32",
+  "noise": "hw",
+  "seed": 2,
+  "acc": 0.8774999976158142
+ },
+ {
+  "band": "mid",
+  "map": "g32",
+  "noise": "hw",
+  "seed": 1,
+  "acc": 0.9045000076293945
+ },
+ {
+  "band": "mid",
+  "map": "g32",
+  "noise": "hw",
+  "seed": 3,
+  "acc": 0.8899999856948853
+ },
+ {
+  "band": "mid",
+  "map": "g32",
+  "noise": "hw",
+  "seed": 4,
+  "acc": 0.8974999785423279
+ },
+ {
+  "band": "edge",
+  "map": "rescaled",
+  "noise": "float",
+  "seed": 0,
+  "acc": 0.9984999895095825
+ },
+ {
+  "band": "edge",
+  "map": "rescaled",
+  "noise": "float",
+  "seed": 1,
+  "acc": 1.0
+ },
+ {
+  "band": "edge",
+  "map": "rescaled",
+  "noise": "float",
+  "seed": 2,
+  "acc": 0.9994999766349792
+ },
+ {
+  "band": "edge",
+  "map": "rescaled",
+  "noise": "float",
+  "seed": 3,
+  "acc": 0.9990000128746033
+ },
+ {
+  "band": "edge",
+  "map": "rescaled",
+  "noise": "float",
+  "seed": 4,
+  "acc": 1.0
+ },
+ {
+  "band": "mid",
+  "map": "rescaled",
+  "noise": "float",
+  "seed": 1,
+  "acc": 0.9984999895095825
+ },
+ {
+  "band": "mid",
+  "map": "rescaled",
+  "noise": "float",
+  "seed": 0,
+  "acc": 1.0
+ },
+ {
+  "band": "mid",
+  "map": "rescaled",
+  "noise": "float",
+  "seed": 2,
+  "acc": 1.0
+ },
+ {
+  "band": "mid",
+  "map": "rescaled",
+  "noise": "float",
+  "seed": 4,
+  "acc": 1.0
+ },
+ {
+  "band": "mid",
+  "map": "rescaled",
+  "noise": "float",
+  "seed": 3,
+  "acc": 0.9990000128746033
+ },
+ {
+  "band": "minmax",
+  "map": "cos",
+  "noise": "float",
+  "seed": 0,
+  "acc": 0.9959999918937683
+ },
+ {
+  "band": "minmax",
+  "map": "cos",
+  "noise": "float",
+  "seed": 2,
+  "acc": 0.9965000152587891
+ },
+ {
+  "band": "minmax",
+  "map": "cos",
+  "noise": "float",
+  "seed": 3,
+  "acc": 0.9854999780654907
+ },
+ {
+  "band": "minmax",
+  "map": "cos",
+  "noise": "float",
+  "seed": 1,
+  "acc": 0.987500011920929
+ },
+ {
+  "band": "minmax",
+  "map": "cos",
+  "noise": "float",
+  "seed": 4,
+  "acc": 0.9925000071525574
+ },
+ {
+  "band": "minmax",
+  "map": "cos",
+  "noise": "8-bit",
+  "seed": 0,
+  "acc": 0.9955000281333923
+ },
+ {
+  "band": "minmax",
+  "map": "cos",
+  "noise": "8-bit",
+  "seed": 1,
+  "acc": 0.9929999709129333
+ },
+ {
+  "band": "minmax",
+  "map": "cos",
+  "noise": "8-bit",
+  "seed": 2,
+  "acc": 0.9944999814033508
+ },
+ {
+  "band": "minmax",
+  "map": "cos",
+  "noise": "8-bit",
+  "seed": 3,
+  "acc": 0.9884999990463257
+ },
+ {
+  "band": "minmax",
+  "map": "cos",
+  "noise": "8-bit",
+  "seed": 4,
+  "acc": 0.9934999942779541
+ },
+ {
+  "band": "minmax",
+  "map": "cos",
+  "noise": "hw",
+  "seed": 0,
+  "acc": 0.9955000281333923
+ },
+ {
+  "band": "minmax",
+  "map": "cos",
+  "noise": "hw",
+  "seed": 1,
+  "acc": 0.9860000014305115
+ },
+ {
+  "band": "minmax",
+  "map": "cos",
+  "noise": "hw",
+  "seed": 2,
+  "acc": 0.9919999837875366
+ },
+ {
+  "band": "minmax",
+  "map": "cos",
+  "noise": "hw",
+  "seed": 3,
+  "acc": 0.9884999990463257
+ },
+ {
+  "band": "minmax",
+  "map": "cos",
+  "noise": "hw",
+  "seed": 4,
+  "acc": 0.9900000095367432
+ }
+]

@@ -1,0 +1,549 @@
+%%%% ACM Transactions on Quantum Computing (TQC) manuscript.
+%%%% Submission version: [acmsmall,screen,review] (line numbers on). Remove "review" for a reading copy.
+\documentclass[acmsmall,screen,review,acmthm=false]{acmart}
+\acmJournal{TQC}
+\setcopyright{none}
+\settopmatter{printacmref=false}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+
+\usepackage{booktabs}
+\usepackage{mathtools}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{tikz}
+
+\theoremstyle{acmplain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{acmdefinition}
+\newtheorem{claim}[theorem]{Claim}
+\newcommand{\status}[1]{\textsc{#1}}
+\newcommand{\OBSA}{$\mathbf{0.2777}$}\newcommand{\OBSB}{(running)}\newcommand{\RATERESULT}{At $n=384$ the cutting-plane run reaches the same $\approx2\cdot10^{-7}$ plateau as for $n\le256$ (after $18$ iterations; we stopped it there) and gives $n\delta_{384}\in[0.27760,0.27770]$. Both $\Theta(1/n)$ forms miss by $0.013$--$0.014$, about $9$ times the rms wobble for $n\ge64$; the $o(1/n)$ forms bracket the observation, C from below ($-0.0014$) and B from above ($+0.0026$). The increment of $1/(n\delta_n)$ from $n=256$ to $384$, $0.131$, is $0.224$ per doubling of $n$, again as form B predicts. The prediction for $n=384$ was therefore confirmed for the $o(1/n)$ group and failed for the $\Theta(1/n)$ group. The run for $n=512$ is still in progress.}
+
+\begin{document}
+
+\title{How Invertibly Can a Data Re-uploading Circuit Encode a Sum?}
+\subtitle{An Extremal Problem for Bounded Trigonometric Polynomials}
+
+%% TODO(authors): names, affiliations, emails, ORCIDs.
+\author{Author Name}
+\email{author@example.org}
+\affiliation{%
+  \institution{Institution}
+  \city{City}
+  \country{Country}}
+
+\begin{abstract}
+Gram encodings turn a feature vector $a\in[0,\pi/2]^d$ into an image with pixels $g(a_i+a_j)$, where $g$ is the measured expectation value of a single-qubit data re-uploading circuit with $n$ encoding gates. We ask how faithfully such an encoder preserves its input. The worst-case lower Lipschitz constant of the whole image is exactly $\mu(g)\sqrt{d+2}$, with $\mu(g)=\min_{[0,\pi]}|g'|$, and maximising $\mu$ over realisable maps is an extremal problem for bounded trigonometric polynomials. The degree-1 map $\cos x$ of Gramian angular fields has $\mu=0$. We prove $\mu_2=2\sqrt2/(3^{1/4}(3+\sqrt3))$ and $1/n^2\lesssim2/\pi-\mu_n\le16/n$, and compute $\mu_n$ numerically up to $n=256$. Under ideal shot noise $\cos x$ is worst-case optimal, but any depolarising or readout error reverses this: its worst-case Fisher information drops to zero, that of a map with $\mu>0$ stays of order $\mu^2$, and the gate error sets an optimal depth. With fixed-range scaling, a CNN reaches $0.92$--$0.97$ accuracy with $\mu$-optimal maps against $0.63$--$0.68$ with $\cos x$ near the edge of the data range. All results are classical simulations.
+\end{abstract}
+
+\begin{CCSXML}
+<ccs2012>
+<concept><concept_id>10010583.10010786.10010813.10011726</concept_id>
+<concept_desc>Hardware~Quantum computation</concept_desc><concept_significance>500</concept_significance></concept>
+<concept><concept_id>10010147.10010257</concept_id>
+<concept_desc>Computing methodologies~Machine learning</concept_desc><concept_significance>300</concept_significance></concept>
+<concept><concept_id>10002950.10003714.10003736</concept_id>
+<concept_desc>Mathematics of computing~Functional analysis</concept_desc><concept_significance>300</concept_significance></concept>
+</ccs2012>
+\end{CCSXML}
+\ccsdesc[500]{Hardware~Quantum computation}
+\ccsdesc[300]{Computing methodologies~Machine learning}
+\ccsdesc[300]{Mathematics of computing~Functional analysis}
+
+\keywords{data re-uploading, quantum signal processing, Gramian angular field, trigonometric polynomials, extremal problems, bi-Lipschitz encoders, shot noise}
+
+\maketitle
+
+%=====================================================================
+\section{Introduction}
+\label{sec:intro}
+
+Data re-uploading circuits are a widely studied model family in quantum machine learning. A single qubit that is repeatedly acted on by the data, interleaved with trainable rotations, can approximate any bounded function of its input~\cite{Prezsalinas2021OneQubit}. Its expectation value is a partial Fourier series in the data, whose degree is set by the number of encoding repetitions~\cite{Schuld2021EffectEncoding,PerezSalinas2020DataReuploading,Yu2022PowerLimitations}. So the number of repetitions decides which functions of the data the model can express at all.
+
+We study one operational consequence of this constraint. Gramian Angular Field (GAF) images~\cite{Wang2015ImagingTimeSeries} encode a rescaled time series as pixels $\cos(\phi_i+\phi_j)$, so that image models can be applied to it. Quantum-inspired \emph{Gram encodings} replace $\cos$ by the output $g$ of a re-uploading circuit. QGAF~\cite{Xu2023QGAF} applies $R_Y(2x_j)R_Y(2x_i)$ to $|0\rangle$, where $x_i,x_j$ are raw daily returns (no rescaling and no $\arccos$), estimates the pixel $\cos(x_i+x_j)$ as $\sqrt{P(|0\rangle)}$ from $1024$ shots, and feeds the images to a CNN for stock-return forecasting; the paper does not state whether a device or a shot simulator was used. The QTS2D library~\cite{Sokol2025QTS2D} packages quantum-inspired GAF variants for time-series classification. A feature vector $a$ with $a_i\in[0,\pi/2]$ becomes the image $G_{ij}=g(a_i+a_j)$, and the sums $x=a_i+a_j$ fill $[0,\pi]$. The data can be read back from the image only if the pixel map is \emph{stably invertible} on $[0,\pi]$. We quantify this by
+\begin{equation}
+\mu(g)=\operatorname*{ess\,inf}_{x\in[0,\pi]}|g'(x)|,
+\end{equation}
+and set $\mu(g)=0$ if $g$ is not injective. This $\mu(g)$ is the reciprocal of the Lipschitz constant of $g^{-1}$, so a pixel perturbed by at most $\varepsilon$ (quantisation, readout bias, an adversary) gives an error of at most $\varepsilon/\mu$ in $x$. Ideal shot noise behaves differently, because its variance $(1-g^2)/S$ vanishes where $|g|=1$. Section~\ref{sec:noise} shows that additive and ideal shot noise favour opposite maps, that any depolarising or readout error brings back $\mu$ as the figure of merit, and that joint decoding of the whole image changes the picture again. Every map with $|g|\le1$ has $\mu\le2/\pi$, and the affine ramp attains this. We ask how much of this a circuit with $n$ repetitions gives up, that is, how large the deficit $\delta_n=2/\pi-\mu_n$ is, where $\mu_n$ is the best modulus over realisable $g$.
+
+\paragraph{Encoder faithfulness after dequantization.}
+Re-uploading models are truncated Fourier series, and many of them admit efficient classical surrogates~\cite{Schreiber2023Surrogates,Landman2023RFF,Sweke2025RFF} whose coefficient spectra are further constrained~\cite{Mhiri2025Constrained,Barthe2024Gradients}. The realisability result we build on (Claim~\ref{cl:class}) is a statement of this kind: the pixel maps form a fully classical function class. We therefore ask a question that survives dequantization. When a re-uploading circuit, or its classical surrogate, is used as a \emph{fixed encoder} in front of a learned model, which member of the class preserves the input most faithfully? Faithfulness, a lower Lipschitz bound on the encoder, is what lets a downstream model separate distinct inputs. It underlies distance-aware uncertainty~\cite{Liu2020SNGP} and numerical invertibility~\cite{Behrmann2021Exploding}, and it was recently proposed as a design criterion for quantum feature maps~\cite{Gili2026Interpretability}. Those analyses work with quantum \emph{states}. A downstream model sees only measured expectation values, and a faithful state does not imply a faithful readout. The angle-encoded state $\cos(x/2)|0\rangle+\sin(x/2)|1\rangle$ is bi-Lipschitz in trace distance on $[0,\pi]$ with lower constant $1/\pi$~\cite{Gili2026Interpretability}, while its readout $\langle Z\rangle=\cos x$ has $\mu=0$. Proposition~\ref{prop:bilip} shows that $\mu(g)\sqrt{d+2}$ is \emph{exactly} the worst-case lower Lipschitz constant of the whole Gram encoding, so $\mu_n$ measures the best readout-level faithfulness that $n$ repetitions allow. To our knowledge, readout-level faithfulness of quantum encoders has not been studied before.
+
+\paragraph{Why this is not ramp approximation.}
+At first sight one could just approximate the ramp by a Fourier series. That is not the problem here. We show that the realisable class is \emph{exactly} the trigonometric polynomials of degree $\le n$ with $\sup_{\mathbb R}|g|\le1$. The slope constraint then holds only on half a period. The sup bound holds everywhere, and the return half-period is otherwise free. The extremal maps use that freedom: just past the data interval they swing from $+1$ to $-1$ and then oscillate at full amplitude. Their deficit also decays faster than ramp approximation suggests. The result is an extremal problem that, to our knowledge, has not been studied before. It sits next to Beurling--Selberg and monotone approximation without being either one.
+
+\paragraph{Scope.} One qubit, serial Pauli encodings, data range $[0,\pi/2]$, and $n\le256$, all in classical simulation, with shot, depolarising and readout noise simulated but no device runs. We make no advantage claim. The characterisation of the realisable class (Claim~\ref{cl:class}) follows from known results and is a tool, not a contribution. Each result carries one of four labels: \status{proved}; \status{derived} (from cited lemmas); \status{numerical}; or \status{conjecture}.
+
+\paragraph{Contributions.}
+\begin{itemize}
+\item \status{Proved}: every degree-1 circuit has $\mu=0$. This is a boundary effect of the sums filling exactly half a period, and it applies to classical GAF images.
+\item \status{Proved}: the Gram encoding $a\mapsto G(a)$ is bi-Lipschitz with lower constant exactly $\mu(g)\sqrt{d+2}$ in the worst case, so $\mu_n$ is the optimal worst-case readout-level faithfulness of $n$-repetition encoders. Degree-1 encoders (including GAF) have no positive worst-case lower Lipschitz constant; the worst case is a feature vector with all entries equal, and for spread features $\cos x$ can still do well (Section~\ref{sec:noise}).
+\item \status{Proved}: the closed form for $\mu_2$ ($71.3\%$ of $2/\pi$), with the optimiser and a dual certificate.
+\item \status{Proved}: $\mu_n^2/(\pi n^2)\le\delta_n\le16/n$. The upper bound comes from a Jackson-kernel construction whose profile is pre-compensated for the kernel tail; the direct construction loses a factor $\log n$ or more.
+\item \status{Proved}: under ideal binomial shot noise, every injective map with $|g|\le1$ has $\min_{[0,\pi]}g'^2/(1-g^2)\le1$, with equality only for $\pm\cos x$. Under any contraction $\langle Z\rangle\mapsto\alpha g+\beta$ with $\alpha+|\beta|<1$ (depolarising noise, readout error), the worst-case Fisher information lies between $\alpha^2\mu(g)^2$ and $\alpha^2\mu(g)^2/(1-(\alpha+|\beta|)^2)$, so it vanishes for $\cos x$ and $\mu$ is again the right objective.
+\item \status{Numerical}: per-pixel decoding, joint decoding and a downstream CNN under shot, depolarising, readout and 8-bit noise, with a rescaled degree-1 baseline and standard min--max GASF; the gate error sets an optimal depth ($n\approx48$ at $p=10^{-4}$, $n\approx16$--$20$ at $p=10^{-3}$).
+\item \status{Numerical}: explicit circuits for the optimisers up to $n=256$, validated by independent simulation; values of $\mu_n$ for $n\le256$ to about seven digits, a pre-registered test of four asymptotic forms, and rescaled encodings at equal gate count that close a further $26$--$41\%$ of the gap for $8\le n\le64$. \status{Conjecture}: $\delta_n=o(1/n)$, plausibly $\asymp1/(n\log n)$.
+\end{itemize}
+
+%=====================================================================
+\section{Related Work}
+\label{sec:related}
+
+Work related to our question falls into two main groups, according to what it analyses: the \emph{model} that a re-uploading circuit implements, or the \emph{encoder} that turns data into the representation a model reads. Model-side work can be classified into three sub-categories: Fourier and expressivity analyses, dequantization and classical surrogates, and quantum signal processing (QSP) and realisability. Encoder-side work falls into two: time series as images, and faithfulness and Fisher information of encodings. A further strand, extremal inequalities for trigonometric polynomials, supplies the mathematical tools. Figure~\ref{fig:taxonomy} gives an overview. For each category we state what it leaves open for the question studied here.
+
+\begin{figure}[t]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[
+  font=\footnotesize,
+  box/.style={draw, rounded corners=2pt, align=center, inner sep=3pt, text width=1.95cm, minimum height=1.15cm},
+  lvl/.style={draw, rounded corners=2pt, align=center, inner sep=3pt, fill=black!6, font=\footnotesize\bfseries},
+  ours/.style={draw, very thick, rounded corners=2pt, align=center, inner sep=4pt, fill=black!10, text width=9.2cm},
+  lab/.style={font=\scriptsize, fill=white, inner sep=1pt}]
+\node[lvl] (root) at (0,0) {Encoding data with single-qubit re-uploading circuits};
+\node[lvl] (model) at (-3.9,-1.0) {Model side};
+\node[lvl] (enc) at (1.9,-1.0) {Encoder side};
+\node[lvl] (tools) at (5.0,-1.0) {Tools};
+\node[box] (four) at (-6.3,-2.4) {Fourier \&\\ expressivity\\[1pt] \cite{Schuld2021EffectEncoding,PerezSalinas2020DataReuploading,Prezsalinas2021OneQubit,Yu2022PowerLimitations,Wach2023DataReuploading,Topel2026OvercomingFourier}};
+\node[box] (deq) at (-3.9,-2.4) {Dequantization \& surrogates\\[1pt] \cite{Schreiber2023Surrogates,Landman2023RFF,Sweke2025RFF,Mhiri2025Constrained,Barthe2024Gradients}};
+\node[box] (qsp) at (-1.5,-2.4) {QSP \&\\ realisability\\[1pt] \cite{Low2017OptimalHamiltonian,Low2016HamiltonianSimulation,Gilyn2018QuantumSingular,Haah2019ProductDecomposition,Dong2022InfiniteQuantum}};
+\node[box] (img) at (1.9,-2.4) {Time series\\ as images\\[1pt] \cite{Wang2015ImagingTimeSeries,Xu2023QGAF,Sokol2025QTS2D,Saad2025HingeFM2I}};
+\node[box] (faith) at (1.9,-4.15) {Faithfulness \& Fisher info.\\[1pt] \cite{Liu2020SNGP,Behrmann2021Exploding,Gili2026Interpretability,Braunstein1994Statistical,Giovannetti2006Metrology}};
+\node[box] (ext) at (5.0,-2.4) {Extremal trig.\\ inequalities\\[1pt] \cite{vanderCorput1935Ungleichungen,Erdos1939Extremum,Videnskii1960Extremal,Jordo2013JacksonKernels}};
+\node[box, text width=2.3cm] (bs) at (5.0,-4.15) {Beurling--Selberg \& monotone approx.\\[1pt] \cite{Vaaler1985SomeExtremal,Carneiro2008SomeExtremal,Carneiro2011BandlimitedApproximations,Littmann2005TruncatedPowers,Leviatan2015Monotone}};
+\node[ours] (us) at (-1.0,-6.0) {\textbf{This paper}: worst-case faithfulness $\mu(g)$ of the \emph{readout}, optimised over the realisable class $\mathcal G_n$, under additive, shot and device noise};
+\draw (root.south) -- ++(0,-0.28) -| (model.north);
+\draw (root.south) -- ++(0,-0.28) -| (enc.north);
+\draw (root.south) -- ++(0,-0.28) -| (tools.north);
+\foreach \c in {four,deq,qsp} \draw (model.south) -- ++(0,-0.22) -| (\c.north);
+\draw (enc.south) -- (img.north);
+\draw (img.south) -- (faith.north);
+\draw (tools.south) -- (ext.north);
+\draw (ext.south) -- (bs.north);
+\draw[->, dashed] (qsp.south) -- node[lab]{class $\mathcal G_n$} (qsp.south |- us.north);
+\draw[->, dashed] (deq.south) -- node[lab]{classical} (deq.south |- us.north);
+\draw[->, dashed] (img.west) -- ++(-0.45,0) coordinate (k) -- node[lab, pos=0.35]{readout} (k |- us.north);
+\draw[->, dashed] (faith.south) -- node[lab]{question} (faith.south |- us.north);
+\draw[->, dashed] (bs.south) |- node[lab, pos=0.3]{bounds} (us.east);
+\end{tikzpicture}}
+\caption{Overview of related work. Prior work analyses either the model a re-uploading circuit implements or the encoder that produces its input; extremal inequalities supply tools. Dashed arrows show what this paper takes from each group.}
+\label{fig:taxonomy}
+\end{figure}
+
+\paragraph{Model side: Fourier and expressivity.}
+With $n$ Pauli encodings, the output is a partial Fourier series with frequencies $\{-n,\dots,n\}$, whose coefficients cannot be chosen freely~\cite{Schuld2021EffectEncoding}. A single qubit with re-uploading is a universal approximant~\cite{PerezSalinas2020DataReuploading,Prezsalinas2021OneQubit}, the trainable gates are linked to the Fourier coefficients~\cite{Yu2022PowerLimitations}, and the picture extends to qudits~\cite{Wach2023DataReuploading}. \citet{Topel2026OvercomingFourier} studies a training pathology tied to the Fourier structure and uses the input-space quantum Fisher information $F_x$ of the state as a diagnostic. These are statements about spectra, approximation and training. None of them bounds an operational quantity of the readout, such as stable invertibility on a bounded data range.
+
+\paragraph{Model side: dequantization and classical surrogates.}
+Classical surrogates reproduce trained re-uploading models from their Fourier structure~\cite{Schreiber2023Surrogates}, and random Fourier features approximate variational models when the spectrum is sampled appropriately~\cite{Landman2023RFF}; \citet{Sweke2025RFF} give necessary and sufficient conditions for this in regression. Frequency redundancy constrains, and can make vanish, the coefficient variance~\cite{Mhiri2025Constrained}, and re-uploading models have vanishing high-frequency components and bounded data derivatives~\cite{Barthe2024Gradients}. These works ask whether a quantum \emph{model} can be matched classically. They do not ask which member of the class is the best \emph{encoder}, a question that is equally relevant to the classical surrogate.
+
+\paragraph{Model side: QSP and realisability.}
+QSP builds polynomial transformations from interleaved signal and control rotations~\cite{Low2017OptimalHamiltonian,Low2016HamiltonianSimulation,Gilyn2018QuantumSingular}. \citet{Haah2019ProductDecomposition} shows that $|P|\le1$ is the only constraint on $P$, \citet{Dong2022InfiniteQuantum} study phase factors as the degree grows, and \citet{Yu2022PowerLimitations} give necessary and sufficient conditions for single-qubit re-uploading unitaries. We combine the last with Fej\'er--Riesz factorisation~\cite{Dumitrescu2007Positive} to obtain the class $\mathcal G_n$ (Claim~\ref{cl:class}). This line of work characterises what can be realised, but does not single out which realisable map is best for a given task.
+
+\paragraph{Encoder side: time series as images.}
+Gramian angular fields~\cite{Wang2015ImagingTimeSeries} encode a rescaled series as pixels $\cos(\phi_i+\phi_j)$ so that image models apply. QGAF~\cite{Xu2023QGAF} computes such pixels with a one-qubit circuit from finite shots, and QTS2D~\cite{Sokol2025QTS2D} packages quantum-inspired GAF variants. Image encodings are also used to impute missing values: the image of an incomplete series is inpainted and then mapped back to a series~\cite{Saad2025HingeFM2I}. There the encoding must be inverted, not only separate distinct inputs, which is the property we quantify. These pipelines take the pixel map as given, $\cos$ in all cases, and evaluate it by downstream accuracy. They do not ask whether the map is stably invertible, nor whether a deeper circuit would give a better one.
+
+\paragraph{Encoder side: faithfulness and Fisher information.}
+Lower Lipschitz (bi-Lipschitz) control of representations is needed for distance-aware uncertainty~\cite{Liu2020SNGP} and for numerically stable inversion~\cite{Behrmann2021Exploding}. For quantum feature maps, \citet{Gili2026Interpretability} propose bi-Lipschitz constants of the \emph{state} embedding as a design tool. In quantum metrology, the Fisher information of a measurement is bounded by the quantum Fisher information of the state~\cite{Braunstein1994Statistical}, and $n$ uses of a phase gate give at most $n^2$, the Heisenberg scaling~\cite{Giovannetti2006Metrology}. These analyses work with states, or with typical rather than worst-case information. A faithful state does not imply a faithful readout: the state $\cos(x/2)|0\rangle+\sin(x/2)|1\rangle$ is bi-Lipschitz in trace distance on $[0,\pi]$ with constant $1/\pi$~\cite{Gili2026Interpretability} and has constant QFI $1$, while its readout $\langle Z\rangle=\cos x$ has $\mu=0$ and, under any device noise, zero worst-case Fisher information (Proposition~\ref{prop:hw}).
+
+\paragraph{Tools: extremal trigonometric inequalities.}
+Our lower bound uses the inequality $g'^2+n^2g^2\le n^2\|g\|_\infty^2$ of \citet{vanderCorput1935Ungleichungen}, often called the Bernstein--Szeg\H{o} inequality; \citet{Erdos1939Extremum} gives a short zero-counting proof. Videnskii's inequality on arcs~\cite{Videnskii1960Extremal} is the natural local tool, and the upper bound uses Jackson kernels~\cite{Jordo2013JacksonKernels}. The closest extremal problems are Beurling--Selberg majorants of bounded degree~\cite{Vaaler1985SomeExtremal,Carneiro2008SomeExtremal,Carneiro2011BandlimitedApproximations}, including majorants of truncated powers~\cite{Littmann2005TruncatedPowers}, and monotone approximation, which imposes $g'\ge0$~\cite{Leviatan2015Monotone}. Both families measure an approximation error. Neither maximises $\min g'$ on a half-period under a global sup bound, which is our problem.
+
+\paragraph{Positioning.}
+This paper sits on the encoder side, where the two encoder categories meet: it asks the faithfulness question of the second for the readout used by the first. It takes the function class from QSP and realisability and the classical description from dequantization as given, and answers the question with the tools of extremal trigonometric inequalities (dashed arrows in Figure~\ref{fig:taxonomy}). To our knowledge, readout-level faithfulness of quantum encoders has not been studied before.
+
+%=====================================================================
+\section{Problem and Exact Reformulation}
+\label{sec:method}
+
+\subsection{Setting}
+Let $\mu_n=\sup\{\mu(g): g\text{ realisable with }n\text{ repetitions}\}$ and $\delta_n=2/\pi-\mu_n$. For $g\in C^1$, a positive $\min|g'|$ forces $g'$ to keep one sign, so $\mu(g)=\min_{[0,\pi]}|g'|$. Write $x=a_i+a_j$. The circuit is $W_0\prod_{k=1}^n S(x)W_k$ with data gate $S(x)=e^{-ixZ/2}$ and trainable gates $W_k$, and its output is $g=\langle Z\rangle$. Under additive noise of size $\varepsilon$ the recovered $x$ has error at most $\varepsilon/\mu_n$, a factor $(2/\pi)/\mu_n\approx1+\pi\delta_n/2$ above the ramp. Shot noise is treated separately in Section~\ref{sec:noise}.
+
+\subsection{The realisable class}
+\citet{Yu2022PowerLimitations} prove the following for encodings $R_Z(x)$ interleaved with trainable $R_YR_Z$ blocks. Parameters realising $U=\begin{psmallmatrix}P&-Q\\ Q^*&P^*\end{psmallmatrix}$ exist if and only if $P,Q\in\mathbb C[e^{\pm ix/2}]$ have degree $\le n$ and parity $n\bmod2$, and $|P|^2+|Q|^2=1$.
+
+\begin{claim}[\status{derived}; known in substance; confirmed in simulation]\label{cl:class}
+The realisable outputs with $n$ repetitions are exactly
+\[
+\mathcal G_n=\{g\ \text{real trig.\ polynomial},\ \deg g\le n,\ \sup_{\mathbb R}|g|\le1\}.
+\]
+\end{claim}
+\emph{Derivation.} Necessity follows from the spectrum and from $|\langle Z\rangle|\le1$. For sufficiency, $(1\pm g)/2\ge0$ have degree $n$. By Fej\'er--Riesz, $(1+g)/2=|h(e^{ix})|^2$ with $\deg h\le n$. Set $P=e^{-inx/2}h(e^{ix})$ and factor $(1-g)/2=|Q|^2$ in the same way. Then $|P|^2+|Q|^2=1$ and $\langle Z\rangle=2|P|^2-1=g$. Layer peeling gives the circuit parameters. The bound must hold on all of $\mathbb R$, not just on $[0,\pi]$. \qed
+
+This characterisation is close to folklore: it follows from the realisability lemma of \citet{Yu2022PowerLimitations} together with standard QSP arguments~\cite{Haah2019ProductDecomposition}, in the spirit of classical-surrogate constructions~\cite{Schreiber2023Surrogates}. We state it because everything below rests on it.
+
+\subsection{Faithfulness of the whole Gram encoding}
+The modulus is defined per pixel, but a downstream model sees the whole image. Let $G(a)=(g(a_i+a_j))_{i\le j}\in\mathbb R^{d(d+1)/2}$ collect the distinct pixels of $a\in[0,\pi/2]^d$.
+
+\begin{proposition}[\status{proved}]\label{prop:bilip}
+Let $g\in C^1[0,\pi]$ with $L=\max|g'|$. For all $a,b\in[0,\pi/2]^d$,
+\[
+\mu(g)\sqrt{d+2}\,\|a-b\|_2\;\le\;\|G(a)-G(b)\|_2\;\le\;L\sqrt{2d+2}\,\|a-b\|_2 .
+\]
+The lower constant is tight: if $|g'(x^*)|=\mu(g)$ with $x^*\in(0,\pi)$, the Jacobian of $G$ at $a=(x^*/2)\mathbf 1$ has smallest singular value $\mu(g)\sqrt{d+2}$. In particular, if $\mu(g)=0$ then $G$ has no positive lower Lipschitz constant.
+\end{proposition}
+\begin{proof}
+By the mean value theorem, $G_{ij}(a)-G_{ij}(b)=g'(\xi_{ij})\,(e_i+e_j)^{\!\top}(a-b)$. If $\mu(g)>0$, then $g'$ keeps one sign with $|g'|\ge\mu(g)$, so $\|G(a)-G(b)\|_2\ge\mu(g)\|M(a-b)\|_2$, where $M$ has rows $(e_i+e_j)^{\!\top}$, $i\le j$. Counting rows gives $M^{\!\top}M=(d+2)I+\mathbf 1\mathbf 1^{\!\top}$, with eigenvalues $d+2$ and $2d+2$. This gives both bounds. At $a=(x^*/2)\mathbf 1$ all pixels share the argument $x^*$, so the Jacobian is $g'(x^*)M$. If $\mu(g)=0$, take $x^*$ with $g'(x^*)=0$, where the Jacobian vanishes.
+\end{proof}
+So $\mu_n\sqrt{d+2}$ is the best worst-case faithfulness of an $n$-repetition Gram encoding, and under i.i.d.\ additive pixel noise of variance $\sigma^2$ the Cram\'er--Rao error of $a$ in its worst direction is at most $\sigma/(\mu(g)\sqrt{d+2})$, with equality at $a=(x^*/2)\mathbf 1$. We checked tightness numerically for $g_2,g_8,g_{32}$ and $d=4,8,16$: local minimisation of the smallest singular value over $a$ reproduces $\mu\sqrt{d+2}$ to four or more digits. Three caveats apply. (i) Interiority matters: if $x^*$ is an endpoint, then $a=(x^*/2)\mathbf 1$ is a corner of $[0,\pi/2]^d$, the feasible directions satisfy $\pm\Delta a\ge0$, and the local constant becomes $\mu(g)\sqrt{d+3}$ (since $\|M\Delta a\|^2=(d+2)\|\Delta a\|^2+(\mathbf 1^{\!\top}\Delta a)^2$ and $\mathbf 1^{\!\top}\Delta a\ge\|\Delta a\|$ for $\Delta a\ge0$, with equality at a coordinate vector) rather than $\mu(g)\sqrt{d+2}$. The $\mu$-optimal maps attain their minimum slope at interior points as well as at the ends ($g_2$ at $u=0$; the LP optimisers at several interior points of the equioscillating slope), so the statement applies to them. (ii) The worst case is a constant feature vector, which for a time series is the least interesting input; Proposition~\ref{prop:bilip} is a worst-case statement and says nothing about typical inputs, where $\cos x$ can do well (Section~\ref{sec:noise}). (iii) In GASF pipelines the features are $a=\arccos\tilde x$ of a rescaled series $\tilde x$, so faithfulness with respect to $\tilde x$ also involves $|d\arccos/d\tilde x|=(1-\tilde x^2)^{-1/2}$. This factor is $\ge1$ and blows up at $\tilde x=1$, where it cancels the flatness of $\cos$ at $a_i+a_j=0$; the flat end that remains is $a_i+a_j=\pi$ ($\tilde x=0$). The optimal encoder for raw data therefore depends on the preprocessing.
+
+\subsection{Semi-infinite linear program}
+Put $u=x-\pi/2$ and $I=[-\pi/2,\pi/2]$. The odd part $\tilde g(u)=(g(u)-g(-u))/2$ preserves both the sup bound and the slope bound, so we may take $g=\sum_{k=1}^nb_k\sin ku$. Then
+\begin{equation}\label{eq:lp}
+\begin{aligned}
+\mu_n=\max_{b,m}\ & m\\
+\text{s.t. } & g'(u)\ge m\quad\forall u\in I,\\
+& |g(u)|\le1\quad\forall u\in[0,\pi],
+\end{aligned}
+\end{equation}
+which is linear in $(b,m)$ and has a continuum of constraints. \emph{Weak duality:} let $\lambda$ be a probability measure on $I$ and $\nu$ a signed measure with $\int g'd\lambda=\int g\,d\nu$ for all $g$ of degree $\le n$. Then $m\le\int g\,d\nu\le\|\nu\|_{\mathrm{TV}}$, so $\mu_n\le\|\nu\|_{\mathrm{TV}}$.
+
+%=====================================================================
+\section{Proved Results}
+\label{sec:proved}
+
+\begin{proposition}[\status{proved}]\label{prop:deg1}
+$\mu_1=0$.
+\end{proposition}
+\begin{proof}
+If $g=c+a\cos x+b\sin x$ is not constant, then $g'=-R\sin(x-\varphi)$ with $R>0$. Its zeros lie exactly $\pi$ apart, so every closed interval of length $\pi$ contains one.
+\end{proof}
+This is purely a boundary effect. If the sums fill $[0,L]$ with $L<\pi$, then $\sin(x-L/2)$ has $\mu=\cos(L/2)>0$. A half-angle gate $e^{-ixZ/4}$ gives $\mu=1/(2\sqrt2)$ ($56\%$ of $2/\pi$). The classical GAF uses $g=\cos$ on $\phi_i+\phi_j$. If the series is rescaled to $[0,1]$, the sums lie in $[0,\pi]$, so $\mu=0$ and, under additive noise, inversion is ill-conditioned near both ends (under shot noise it is not; Proposition~\ref{prop:fisher}). If it is rescaled to $[-1,1]$, the sums fill $[0,2\pi]$ and $\cos$ is not even injective. QGAF~\cite{Xu2023QGAF} is a different setting: its angles are raw returns, so the sums $x_i+x_j$ lie near $0$ and take both signs. There $\cos$ is even, so a pixel determines $|x_i+x_j|$ but not its sign, and its slope vanishes at $0$, the centre of the data. In our counting the QGAF circuit has two encoding gates of the sum, with $\langle Z\rangle=\cos(2(x_i+x_j))$, and the pixel $\sqrt{P(|0\rangle)}=|\cos(x_i+x_j)|$ is a nonlinear post-processing of this readout. Our results therefore apply to QGAF only qualitatively: its readout is also flat where the data concentrate.
+
+\begin{theorem}[\status{proved}]\label{thm:n2}
+$\mu_2=\dfrac{2\sqrt2}{3^{1/4}(3+\sqrt3)}\approx0.4541667$, which is $71.3\%$ of $2/\pi$. One optimiser is $g_2(u)=2\mu_2\sin u-\tfrac{\mu_2}{2}\sin2u$.
+\end{theorem}
+\begin{proof}[Proof sketch]
+The slope $g_2'$ equals $\mu_2$ at $u=0,\pm\pi/2$, and $|g_2|$ touches $1$ at $\pm u^*$, where $\cos u^*=c^*=(1-\sqrt3)/2$. Let $s^*=\sin u^*$ and set
+$\lambda_0=1/(2-c^*)$, $\lambda_\pm=(1-\lambda_0)/2$ and $\nu=1/(2s^*(2-c^*))$. A check on $\{\sin u,\sin2u\}$ shows that
+\[
+\lambda_0g'(0)+\lambda_\pm\bigl(g'(\tfrac\pi2)+g'(-\tfrac\pi2)\bigr)=\nu\bigl(g(u^*)-g(-u^*)\bigr)
+\]
+for all $g$ of degree $\le2$. Hence $m\le2\nu=\mu_2$, and $g_2$ attains this bound. Appendix~\ref{app:proofs} derives $g_2$; a numerical check of the identity gives a residual of $6.7\times10^{-16}$.
+\end{proof}
+
+\begin{theorem}[\status{proved}]\label{thm:bounds}
+For every $n\ge2$,
+\[
+\frac{\mu_n^2}{\pi n^2}\;\le\;\delta_n\;\le\;\frac{16}{n}.
+\]
+\end{theorem}
+\begin{proof}[Proof sketch]
+\emph{Lower bound.} The van der Corput--Schaake inequality and $g'(\pm\pi/2)\ge m$ give $|g(\pm\pi/2)|\le\sqrt{1-m^2/n^2}$. So
+$m\pi\le\int_Ig'=g(\tfrac\pi2)-g(-\tfrac\pi2)\le2-m^2/n^2$.
+
+\emph{Upper bound: a compensated Jackson construction.} Let $J=c_N(\sin(Nt/2)/\sin(t/2))^4$ be the Jackson kernel, normalised to mass $1$, of degree $2(N-1)\le n$, and let $\Lambda(x)=\int_x^\pi J$ be its one-sided tail and $M=\int_0^\pi tJ(t)\,dt$ its first moment. We smooth a monotone profile $f$ by $J$, so $g=f*J$ is a trigonometric polynomial of degree $\le n$ with $|g|\le\|f\|_\infty\le1$. Smoothing a plain ramp loses slope near the ends of $I$, because the kernel mass that falls outside the ramp, $\Lambda(B\mp u)$, is of order $1$ at the corners. Making $\tau$ large enough to hide this tail is what costs the extra $\log n$ factor in the direct approach. Instead we \emph{pre-compensate}: on $[-B,B]$, with $B=\pi/2+\tau$, the profile has slope
+\[
+f'(s)=s_0\bigl(1+4\Lambda(B-s)+4\Lambda(B+s)\bigr),
+\]
+steeper near the ends by exactly the kernel tail. It stays at $+1$ up to a linear fall of half-width $w$ around $\pi$. Monotonicity of $\Lambda$ gives $f'*J\ge s_0$ on $I$ as soon as $\Lambda(\tau)\le1/4$, and the fall costs at most $(2/w)\Lambda(\pi/2-w)$. The extra rise uses up only $8s_0M$ of the total budget $f(B)-f(-B)=2$, and $M=O(1/N)$. So $\delta_n\le(4/\pi^2)(\tau+4M)+(2/w)\Lambda(\pi/2-w)$, and for the Jackson kernel every term is $O(1/n)$. Appendix~\ref{app:proofs} gives the details and the constants.
+\end{proof}
+The two bounds now differ by a factor of order $n$ (previously $n^{1+\varepsilon}$). In particular $\delta_n=O(1/n)$ is a theorem, and the open question is only whether $n\delta_n\to0$. The constant $16$ comes from crude bounds on the kernel. Evaluated numerically, the same construction (with $w=1/2$ and the smallest admissible $\tau$) gives $n\delta_n\le2.2$, $2.5$, $2.8$, $2.9$, $3.0$, $3.0$, $3.1$ for $n=16,32,\dots,1024$, and $n\delta_n\le3.2$ up to $n=4096$. This is $6$--$10\times$ the LP optimum for $16\le n\le256$. For comparison, smoothing the plain ramp with a fixed-$r$ Jackson kernel gives only $n^{-1+1/(2r)}$, and a kernel exponent $r\asymp\log n$ gives $O(\log n/n)$.
+
+%=====================================================================
+\section{Numerical Study}
+\label{sec:experiments}
+
+\paragraph{Cutting-plane solver.}
+We solve~\eqref{eq:lp} on a finite active set of points (Algorithm~\ref{alg:cut}). After each LP, we locate the minima of $g'$ on $I$ and the extrema of $g$ on $[0,\pi]$ by a grid of spacing $\pi/(120n)$ with Newton polishing, and add them to the set. The LP value on the finite set is an \emph{upper} bound on $\mu_n$, because it relaxes the constraints. The ratio (minimum slope)/(maximum of $|g|$) of the LP solution, rescaled, is a feasible value and hence a \emph{lower} bound, provided the grid-plus-Newton search has found the global extrema. Both bounds are therefore numerical, not interval-certified: the upper bound inherits the LP solver's feasibility tolerance and the lower bound relies on the extremum search. We run $60$ iterations and report the final bracket. The gap levels off at $1.0$--$1.6\cdot10^{-7}$ for every $n$, which is the level of the HiGHS default feasibility tolerance ($10^{-7}$); further iterations do not change it. We therefore report the brackets in Table~\ref{tab:mu} as accurate to about seven digits; the trailing digits are not significant. We use Python 3.12, SciPy/HiGHS, and mpmath at 80 digits for the exact and Toeplitz computations. No quantum device is used; the only trained model is the downstream CNN of Section~\ref{sec:noise}.
+
+\begin{algorithm}[t]
+\caption{Cutting-plane LP with numerical brackets}
+\label{alg:cut}
+\begin{algorithmic}[1]
+\STATE $X_s\gets$ grid on $I$, $X_b\gets$ grid on $[0,\pi]$
+\REPEAT
+\STATE solve LP~\eqref{eq:lp} with constraints only at $X_s,X_b$; get $(b,m_{\mathrm{up}})$
+\STATE $U\gets$ local minima of $g'$ on $I$ (grid + Newton)
+\STATE $V\gets$ local extrema of $|g|$ on $[0,\pi]$ (grid + Newton)
+\STATE $m_{\mathrm{lo}}\gets\min_{U}g'\,/\,\max_{V}|g|$ \hfill (feasible after rescaling)
+\STATE $X_s\gets X_s\cup U$, $X_b\gets X_b\cup V$
+\UNTIL{$60$ iterations (the gap plateaus at $\approx10^{-7}$, the LP feasibility tolerance)}
+\RETURN $[m_{\mathrm{lo}},m_{\mathrm{up}}]$ \hfill (contains $\mu_n$ up to LP and search accuracy)
+\end{algorithmic}
+\end{algorithm}
+
+
+
+
+
+\begin{table}[t]
+\centering\small
+\caption{Optimal modulus (\status{numerical}). For $n\le7$ the values come from a dense discretised LP whose bounds agree to $\approx10^{-6}$. For $n\ge8$, lower and upper are the numerical bounds of Algorithm~\ref{alg:cut}; every run stopped at the $60$-iteration cap with a gap of $1.0$--$1.6\cdot10^{-7}$, so only about seven digits are significant. The $n=192$ run stalled with a much wider gap (bracket $n\delta_n\in[0.296,0.317]$) and is excluded. At $n=256$, $\mu_n/(2/\pi)=0.99824$. $^\ast$The $n=384$ row is the pre-registered held-out run (checkpointed solver with fallback LP methods, run on a shared machine), stopped after $18$ iterations at a gap of $2.8\cdot10^{-7}$.}
+\label{tab:mu}
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{rllcr}
+\toprule
+$n$ & $\mu_n$ (lower) & $\mu_n$ (upper) & $n\delta_n$ & time\\
+\midrule
+1 & 0 & 0 & -- & --\\
+2 & \multicolumn{2}{c}{$0.4541667$ (exact, Thm.~\ref{thm:n2})} & 0.3649 & --\\
+3 & \multicolumn{2}{c}{0.517081} & 0.3586 & --\\
+4 & \multicolumn{2}{c}{0.518545} & 0.4723 & --\\
+5 & \multicolumn{2}{c}{0.551520} & 0.4255 & --\\
+6 & \multicolumn{2}{c}{0.574961} & 0.3700 & --\\
+7 & \multicolumn{2}{c}{0.575449} & 0.4282 & --\\
+\midrule
+8 & 0.5855093073 & 0.5855094105 & 0.408884 & 0\,s\\
+16 & 0.6129919385 & 0.6129920449 & 0.378045 & 1\,s\\
+20 & 0.6175744719 & 0.6175745844 & 0.380905 & 7\,s\\
+24 & 0.6216331578 & 0.6216333003 & 0.359677 & 11\,s\\
+28 & 0.6239494605 & 0.6239496049 & 0.354767 & 17\,s\\
+32 & 0.6254315624 & 0.6254316836 & 0.358021 & 3\,s\\
+40 & 0.6279453815 & 0.6279455250 & 0.346973 & 28\,s\\
+48 & 0.6295869581 & 0.6295870808 & 0.337572 & 38\,s\\
+56 & 0.6305862576 & 0.6305863684 & 0.337874 & 67\,s\\
+64 & 0.6314273255 & 0.6314274750 & 0.332312 & 22\,s\\
+72 & 0.6321087745 & 0.6321089044 & 0.324787 & 195\,s\\
+80 & 0.6325909474 & 0.6325911026 & 0.322300 & 180\,s\\
+96 & 0.6332926509 & 0.6332927545 & 0.319399 & 226\,s\\
+112 & 0.6338374962 & 0.6338376350 & 0.311607 & 281\,s\\
+128 & 0.6342103390 & 0.6342105008 & 0.308397 & 390\,s\\
+160 & 0.6347319434 & 0.6347321031 & 0.302040 & 1111\,s\\
+256 & 0.6354942519 & 0.6354944137 & 0.288112 & 4161\,s\\
+384 & 0.6358965842 & 0.6358968618 & 0.277651 & 5.1\,h$^\ast$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Main results.}
+Table~\ref{tab:mu} shows $\mu_n$ rising monotonically from $0$ to $99.82\%$ of $2/\pi$ at $n=256$. At small $n$, the gains $\mu_n-\mu_{n-1}$ nearly stall at $n=4,7,10$ (by $0.0015$, $0.0005$ and $10^{-5}$). This period-3 effect drifts at larger $n$, and we cannot explain it. It causes a wobble of about $\pm0.005$ in $n\delta_n$. Apart from the wobble, $n\delta_n$ decreases steadily.
+
+\paragraph{Explicit circuits (\status{numerical}).}
+Claim~\ref{cl:class} is constructive, and we carried the construction out. For each target $g$ we factor $(1\pm g)/2$ by Fej\'er--Riesz (roots polished to 50 digits, unit-circle double roots paired, coefficients recovered by an FFT at roots of unity), assemble $U$, peel off the $n+1$ trainable gates, and convert each to Z--Y--Z Euler angles. An independent gate-by-gate simulator then evaluates $\langle Z\rangle$ on $4001$ points of $[0,2\pi]$. For the exact $g_2$, the LP optimisers $g_3,g_8,\dots,g_{256}$, the maximum error $\max_x|\langle Z\rangle-g|$ is $1.6\times10^{-15}$ ($n=2$), $3.2\times10^{-15}$ ($n=3$), at most $4.3\times10^{-13}$ for $8\le n\le128$, and $2.9\times10^{-8}$ at $n=256$; the modulus of the simulated output reproduces Table~\ref{tab:mu} to all significant digits (Figure~\ref{fig:circuits}). Rebuilding each gate from angles rounded to six decimals costs at most $10^{-5}$. The root-based factorisation is not a general angle finder: for random circuits it round-trips to $10^{-14}$ for $n\le16$ but fails from $n=32$, where optimisation-based phase finding~\cite{Dong2022InfiniteQuantum} would be needed. The paper targets nonetheless factor stably up to $n=256$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_circuits_match.png}
+\caption{Explicit circuits. Top: target $g$ (grey) and the simulated $\langle Z\rangle$ of the constructed circuit (blue) for $n=2,3,32$; shaded is the data range. Bottom: pointwise error, below $10^{-12}$ everywhere.}
+\label{fig:circuits}
+\end{figure}
+
+
+
+
+
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.72\linewidth]{figures/fig_rate_ndelta.png}
+\caption{Left: scaled deficit $n\delta_n$ and four asymptotic forms fitted on $16\le n\le256$. Right: $1/(n\delta_n)$ against $\ln n$, which is linear for $\delta_n\asymp1/(n\log n)$. Open squares: the pre-registered held-out values at $n=384,512$.}
+\label{fig:rate}
+\end{figure}
+
+\paragraph{Asymptotic rate: a pre-registered test.}
+We fit four forms to $n\delta_n$ on $16\le n\le256$ ($n=192$ excluded): (A) $a+b/\ln n$ and (D) $a+b/\sqrt n$, both of which mean $\delta_n=\Theta(1/n)$; (B) $1/(a+b\ln n)$, meaning $\Theta(1/(n\log n))$; and (C) $c\,n^{-p}$. The fits have rms error $0.0033$--$0.0050$, set by the period-3 wobble, which is largest at small $n$: for $n\ge64$ the residuals of B have rms $0.0015$ and never exceed $0.0024$. Across the doublings $32\to64\to128\to256$, $1/(n\delta_n)$ grows by $0.22$--$0.23$ each time, as form B predicts. An earlier held-out test (fit on $n\le128$, predict $160$; fit on $n\le160$, predict $256$) favoured B and C, but the misses of A and D ($\approx0.011$) were only a few times the wobble. We therefore registered predictions for $n=384$ and $512$ \emph{before} running them (Table~\ref{tab:heldout}). At $n=512$ the two $\Theta(1/n)$ forms predict $0.287$--$0.289$ and the two $o(1/n)$ forms $0.268$--$0.274$; the gap between the groups is $6$--$10$ times the wobble for $n\ge64$. These two runs use the same solver with per-iteration checkpointing.
+
+\begin{table}[t]
+\centering\small
+\caption{Pre-registered predictions of $n\delta_n$ from fits on $16\le n\le256$ (made before the $n=384,512$ runs). Forms A and D are $\Theta(1/n)$; forms B and C are $o(1/n)$.}
+\label{tab:heldout}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccccc}
+\toprule
+held-out $n$ & A & B & C & D & observed\\
+\midrule
+384 & 0.2908 & 0.2803 & 0.2762 & 0.2918 & \OBSA\\
+512 & 0.2869 & 0.2737 & 0.2683 & 0.2885 & \OBSB\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\RATERESULT
+
+\begin{conjecture}[\status{conjecture}]
+$\delta_n=o(1/n)$, and most plausibly $\delta_n\asymp1/(n\log n)$.
+\end{conjecture}
+
+
+
+Figure~\ref{fig:bounds} compares the data with the proved bounds. The optimum lies a factor $6$--$10$ below the compensated construction, and its ratio to it keeps falling.
+
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.72\linewidth]{figures/fig_bounds.png}
+\caption{The numerical $\delta_n$ between the proved bounds: the van der Corput--Schaake lower bound $\mu_2^2/(\pi n^2)$, and the Jackson-kernel construction.}
+\label{fig:bounds}
+\end{figure}
+
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_extremizers.png}
+\caption{Left: the exact $g_2$ and the LP-optimal $g_{32}$, compared with the ideal ramp. Only $x\in[0,\pi]$ is data; elsewhere $g$ only has to stay in $[-1,1]$. Right: the region just past the corner $x=\pi$, in the scaled variable $s=n(x-\pi)$, for $n=32,64,128$. The optimum drops to $\approx-1$ within $s\sim10$ and then oscillates at full amplitude.}
+\label{fig:extremizers}
+\end{figure}
+
+
+\paragraph{Extremizer structure.}
+The optimisers follow the ramp on the data interval. They then fall from $+1$ to $-1$ within distance $\approx9/n$, with minimum slope $\approx-0.95n$, close to the Bernstein limit. After that they oscillate at full amplitude on the return arc (Figure~\ref{fig:extremizers}). In the scaled variable, the profiles for different $n$ nearly collapse onto one curve. Appendix~\ref{app:numerics} reports a test showing that this negative swing is not what makes $n\delta_n$ decrease, and two corner-only certificates, both of which give only $1/n^2$. The corner gap $n(1-g_n(\pi/2))$ is $0.385$, $0.376$, $0.368$, $0.324$ for $n=16,32,64,128$, and it is still falling.
+
+\paragraph{Rescaled encodings (\status{numerical}).}
+The class $\mathcal G_n$ uses the data gate $e^{-ixZ/2}$. With the same number of gates one can instead encode $cx$ for a fixed real $c>0$, which gives $g(x)=h(cx)$ with $h\in\mathcal G_n$; for $c<1$ this is the boundary effect noted after Proposition~\ref{prop:deg1}, and $c\ne1$ lets the data interval cover more or less than half a period of $h$. We solve the corresponding semi-infinite LP (slope constraint on $u\in[0,c\pi/2]$, sup bound everywhere) with the same cutting-plane method, scan $80$ values of $c\in[0.05,1.98]$, and refine the best one by a bounded Brent search (Table~\ref{tab:rescaled}). For $n=1$ the optimum is $c^*=0.548$ with $\mu=0.357$, matching the closed form $\max_c c\cos(c\pi/2)$. For $n\ge3$ the best $c^*$ exceeds $1$ and drifts towards $2$. The gain is small at $n=3$ ($8\%$ of the remaining gap to $2/\pi$) and $15\%$ at $n=6$, but for $8\le n\le64$ it closes $26$--$41\%$ of the gap, increasingly with $n$ apart from the wobble. Between $n=48$ and $n=64$ the deficit decays with local exponent $-1.24$, against $-1.06$ for $c=1$. The dependence on $c$ is not unimodal (for example $c^*$ drops at $n=16$), so these values are lower bounds on the best rescaled modulus rather than certified optima.
+
+\begin{table}[t]
+\centering\small
+\caption{Rescaled encodings $g(x)=h(cx)$, $h\in\mathcal G_n$, at equal gate count (\status{numerical}). $c^*$: best $c$ found by scan and Brent refinement.}
+\label{tab:rescaled}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{rcccccc}
+\toprule
+$n$ & $c^*$ & $\mu(c^*)$ & $\mu$ at $c{=}1$ & $\tfrac{2}{\pi}-\mu(c^*)$ & $\tfrac{2}{\pi}-\mu$ at $c{=}1$ & gap closed\\
+\midrule
+1 & 0.548 & 0.357205 & 0 & 0.2794 & 0.6366 & 56\%\\
+2 & 0.886 & 0.473871 & 0.454167 & 0.1627 & 0.1825 & 11\%\\
+4 & 1.229 & 0.554749 & 0.518545 & 0.0819 & 0.1181 & 31\%\\
+8 & 1.512 & 0.598745 & 0.585509 & 0.0379 & 0.0511 & 26\%\\
+16 & 1.518 & 0.619907 & 0.612992 & 0.0167 & 0.0236 & 29\%\\
+32 & 1.730 & 0.629527 & 0.625432 & 0.0071 & 0.0112 & 37\%\\
+48 & 1.811 & 0.632239 & 0.629587 & 0.0044 & 0.0070 & 38\%\\
+64 & 1.810 & 0.633553 & 0.631427 & 0.0031 & 0.0052 & 41\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%=====================================================================
+\section{Which Noise? Additive, Shot and Device Noise}
+\label{sec:noise}
+
+The modulus $\mu$ is the right figure of merit when the pixel error is additive and does not depend on $g$. A pixel estimated from $S$ measurement shots instead has variance $(1-g^2)/S$, so the local Cram\'er--Rao error of $x$ is $1/\sqrt{S\,F(x)}$ with Fisher information per shot $F=g'^2/(1-g^2)$. The two models lead to different optimal maps.
+
+\begin{proposition}[\status{proved}]\label{prop:fisher}
+Let $g\in C^1[0,\pi]$ be injective with $|g|\le1$. Then $\inf\{g'(x)^2/(1-g(x)^2): x\in[0,\pi],\ |g(x)|<1\}\le1$, with equality if and only if $g(x)=\pm\cos x$.
+\end{proposition}
+\begin{proof}
+Write $g=\cos\theta$ with $\theta=\arccos g$, which is continuous and monotone from $[0,\pi]$ into $[0,\pi]$. Where $|g|<1$, $\theta$ is $C^1$ and $F=\theta'^2$. Monotonicity gives $\int_0^\pi|\theta'|\le\pi$, so $\inf|\theta'|\le1$. Equality forces $|\theta'|=1$ almost everywhere and $\theta$ onto $[0,\pi]$, so $\theta(x)=x$ or $\pi-x$.
+\end{proof}
+So under ideal shot noise and per-pixel inversion, no re-uploading circuit beats the GAF map $\cos x$ in the worst case. For $n=1$ this is familiar: $\cos x$ has $F\equiv1$, equal to the quantum Fisher information (QFI) of the encoded state, so it saturates the Braunstein--Caves bound~\cite{Braunstein1994Statistical}; the content of Proposition~\ref{prop:fisher} is that more repetitions cannot raise the \emph{worst case}, although they raise the QFI to $n^2$. Re-uploading can raise $F$ \emph{locally}: the van der Corput--Schaake inequality used in Theorem~\ref{thm:bounds} is exactly $F\le n^2$, the Heisenberg bound for $n$ uses of the phase gate~\cite{Giovannetti2006Metrology}, and the optimisers $g_n$ reach large $F$ near the ends of $[0,\pi]$, where $|g_n|$ approaches $1$ with nonzero slope.
+
+\paragraph{Depolarising and readout noise.} Proposition~\ref{prop:fisher} relies on the binomial variance $(1-g^2)/S$ vanishing exactly where $|g|=1$. On a device this never happens. A single-qubit depolarising channel of strength $p$ commutes with unitaries and shrinks the Bloch vector by $1-p$, so after the $2n+1$ gates of an $n$-repetition circuit $\langle Z\rangle=\eta g$ with $\eta=(1-p)^{2n+1}$. Readout errors $e_0=P(1\mid0)$, $e_1=P(0\mid1)$ then give $\langle Z\rangle_{\mathrm m}=\alpha g+\beta$ with $\alpha=(1-e_0-e_1)\eta$ and $\beta=e_1-e_0$. The Fisher information per shot becomes
+\[
+F_{\alpha,\beta}(x)=\frac{\alpha^2g'(x)^2}{1-(\alpha g(x)+\beta)^2}.
+\]
+
+\begin{proposition}[\status{proved}]\label{prop:hw}
+Let $g\in C^1[0,\pi]$ with $|g|\le1$, and let $\alpha>0$ with $\alpha+|\beta|<1$. Then
+\[
+\alpha^2\mu(g)^2\;\le\;\min_{[0,\pi]}F_{\alpha,\beta}\;\le\;\frac{\alpha^2\mu(g)^2}{1-(\alpha+|\beta|)^2}.
+\]
+In particular $\min F_{\alpha,\beta}=0$ if and only if $\mu(g)=0$, so $\cos x$ has zero worst-case Fisher information under any depolarising or readout error.
+\end{proposition}
+\begin{proof}
+Since $|\alpha g+\beta|\le\alpha+|\beta|<1$, the denominator lies in $[1-(\alpha+|\beta|)^2,1]$. The lower bound follows from $g'^2\ge\mu(g)^2$. For the upper bound, evaluate at a point where $|g'|=\mu(g)$, which exists because $g'$ is continuous on a compact interval.
+\end{proof}
+Together, Propositions~\ref{prop:fisher} and~\ref{prop:hw} join the two regimes. Ideal shot noise is the singular limit $\alpha\to1$, $\beta\to0$, in which the vanishing variance at $|g|=1$ exactly compensates a vanishing slope; any contraction removes this compensation, and the worst-case Fisher information is then controlled by $\mu$, up to the factor $1/(1-(\alpha+|\beta|)^2)$. At the ends of $[0,\pi]$, the per-pixel error of $\cos x$ then decays only like $S^{-1/4}$ instead of $S^{-1/2}$, because the first-order information vanishes there.
+
+Depth now has a price, since $\alpha$ decays with $n$. The worst-case Fisher information of the $\mu$-optimal map is about $\alpha_n^2\mu_n^2\propto(1-p)^{4n}\mu_n^2$. With $\mu_n\approx2/\pi-C/n$ and $C=n\delta_n\approx0.3$, this is maximal near $n^*\approx\sqrt{C/(2p\mu_n)}\approx0.5/\sqrt p$. Evaluating $\min F$ exactly for our optimisers (with the readout error above) puts the best depth at $n=48$ for $p=10^{-4}$, $n=28$--$32$ for $p=3\cdot10^{-4}$, $n=16$--$20$ for $p=10^{-3}$, and $n=8$ for $p\ge3\cdot10^{-3}$ (among the optimisers we have, $n\in\{2,3,8,16,\dots\}$), consistent with this estimate. At $p=10^{-2}$, $g_8$ keeps $\min F=0.225$, while $g_{32}$ drops to $0.098$ and $g_{256}$ to $10^{-5}$.
+
+\input{tab_hw.tex}
+
+Table~\ref{tab:hw} shows the per-pixel consequences. Already at $p=10^{-3}$ the worst-case error of $\cos x$ doubles ($0.044\to0.095$ at $S=10^3$) and becomes the largest of all maps, and at $S=10^5$ it is $5\times$ that of $g_{32}$. The rescaled degree-1 map $\sin(c^*(x-\pi/2))$, which uses the same gates as $\cos x$ with a smaller encoding angle, is a strong cheap baseline: it never touches $|g|=1$ on the data, so it is insensitive to contraction, and it is within $20\%$ of the best map in every hardware-like setting of Table~\ref{tab:hw}. At $p=10^{-2}$ the deep map $g_{32}$ falls behind $g_8$, as the depth estimate predicts.
+
+\paragraph{Resource cost.} One Gram image needs $d(d+1)/2$ distinct pixels, each estimated from $S$ shots of a circuit of depth $2n+1$. For $d=32$ and $S=10^3$ this is $5.3\cdot10^5$ shots per image, independent of $n$; QGAF's $30\times30$ images with $1024$ shots per pixel need $4.8\cdot10^5$ shots if the symmetry is used. Increasing $n$ costs circuit depth, and hence fidelity, rather than shots. The shot budget is the dominant cost: the CNN setting below uses $S=10^5$, that is $5\cdot10^7$ shots per image, and at $S=10^3$ every map is near chance on our task.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_noise_regimes.png}
+\caption{Per-pixel inversion $\hat x=g^{-1}(\hat g)$ (\status{numerical}, $4000$ noise draws per point). Left: shot noise only ($S=10^3$); $\cos x$ has the lowest worst-case error, as Proposition~\ref{prop:fisher} predicts. Middle: exact pixels stored as an 8-bit image; $\cos x$ loses an order of magnitude at the ends, where $\mu$ governs. Right: worst-case error against shots, without (filled) and with (open) 8-bit storage; with storage the advantage of $\cos x$ disappears beyond $S\approx10^3$.}
+\label{fig:noise}
+\end{figure}
+
+\paragraph{Per-pixel inversion.} We simulate binomial shot noise, $\hat g=2\,\mathrm{Bin}(S,(1+g)/2)/S-1$, optionally followed by 8-bit quantisation of $[-1,1]$, and invert by $g^{-1}$ on $[0,\pi]$ (Figure~\ref{fig:noise}). With shots only, $\cos x$ has the lowest worst-case error at every $S$ (at $S=10^3$: $0.043$, against $0.052$ for $g_{32}$ and $0.071$ for $g_2$). With exact pixels stored as an 8-bit image, the ranking reverses: $\cos x$ has worst-case error $0.087$, against $0.0063$ for $g_{32}$ and $0.0086$ for $g_2$. With both, the crossover lies between $S=10^3$ and $10^4$ shots; beyond it $g_{32}$ wins by $4\times$ ($S=10^4$) to $11\times$ ($S=10^5$).
+
+\paragraph{Joint decoding.} Each feature $a_i$ appears in $d$ pixels, so per-pixel inversion wastes information. We decode $a\in[0,\pi/2]^{16}$ from all $136$ distinct pixels by bounded nonlinear least squares, initialised by inverting the diagonal (Table~\ref{tab:joint}). Joint decoding lowers the error for every map, by about $2\times$ and by up to $10\times$ for $\cos x$ with 8-bit storage. For features spread over $[0,\pi/2]$ it removes the $\mu_1=0$ pathology: $\cos x$ is then the best realisable map under every noise model we tried, including depolarising and readout noise, because ill-conditioned pixels are outvoted by well-conditioned ones and $\cos x$ is steeper than the $\mu$-optimal maps in the interior. When the features concentrate near an end of the range, the pathology returns: with 8-bit storage $g_8$ beats $\cos x$ by $5.1\times$, under ideal shot noise $g_{32}$ wins by $1.7\times$, and with device noise ($p=10^{-3}$) $g_8$ wins by $2.1\times$. The rescaled degree-1 map, which is a strong per-pixel baseline, does poorly here because its slope is only $\le0.55$ everywhere. At $p=10^{-2}$ the deep map $g_{32}$ is the worst map for every feature distribution, while $g_2$ and $g_8$ are best for clustered and two-sided features: the depth trade-off again. This matches Proposition~\ref{prop:bilip}: joint decoding improves the typical case, but the worst-case conditioning of the whole image is exactly $\mu(g)\sqrt{d+2}$, reached when the features coincide.
+
+\input{tab_joint.tex}
+
+\paragraph{A downstream model.} Do these differences survive training? We train one small CNN (three conv layers, global pooling) on Gram images of length-$32$ series, built as in GASF: rescale to a known sensor range $\tilde x\in[0,1]$ without per-series min--max, set $a=\arccos\tilde x$, and form $G_{ij}=g(a_i+a_j)$. The task is to detect a small localised bump (Table~\ref{tab:downstream}). Training uses $4000$ series ($15\%$ held out to select the epoch) and $2000$ test series, AdamW with a one-cycle schedule (peak learning rate $4\cdot10^{-3}$, weight decay $10^{-4}$), batch size $128$, $25$ epochs and per-pixel standardisation, identical for every map; these settings and the edge band were fixed on a pilot run. One detail of GASF matters here. Near $\tilde x=1$ the infinite slope of $\arccos$ cancels the flatness of $\cos$, so standard GASF collapses only at the \emph{bottom} of the range, where angle sums approach $\pi$. With 8-bit images of series confined to that edge, GASF falls to $0.63$ accuracy, while $g_8$ and $g_{32}$ reach $0.92$, with the same network and data. Under hardware-like noise ($S=10^5$ shots, $p=10^{-3}$, readout error; Proposition~\ref{prop:hw}) the gap is the same: $0.68$ for GASF against $0.97$ for $g_8$. In the middle of the range the order reverses: $\cos x$ has slope $\approx0.85$ there, above $\mu_n\approx0.6$, and GASF wins by $3$--$4$ points with 8-bit pixels and by $6$ points under hardware-like noise. Optimising $\mu$ buys a uniform worst case at a cost in the interior, consistent with Proposition~\ref{prop:bilip}, which controls only the worst case. The rescaled degree-1 map, which uses as many gates as $\cos x$ and has the largest $\mu$ at $n=1$, does better than GASF at the edge ($0.85$) but worse than $g_2$ in every noisy row: a single gate cannot be both flat-free and steep.
+
+Two controls limit what this test shows. First, the $\pm0.000$ reported for mid-band GASF in an earlier version was a rounding artefact of three seeds that agreed to $2\cdot10^{-4}$; with five seeds the spread is $0.006$. Second, standard GASF with per-series min--max rescaling reaches $0.99$ in every pixel setting, because it maps every series onto the full range, so that only the few samples near each series minimum fall in the flat region. The edge failure is therefore a failure of \emph{fixed-range} scaling, which one uses when absolute levels matter (a known sensor range, comparability across series); min--max removes it here because the task depends only on the shape of each series. The test thus shows that the worst-case modulus predicts where a fixed Gram encoder fails and which map repairs it, not that $\mu$-optimal maps beat the best preprocessing on this task.
+
+\input{tab_downstream.tex}
+
+\paragraph{Summary.} $\mu$ is the right objective for additive noise (stored or quantised images, readout bias) and for depolarising and readout error (Proposition~\ref{prop:hw}), and re-uploading helps most when the data concentrate near the ends of the range. Under ideal shot noise with spread data, the degree-1 map is already optimal. A CNN trained on the images inherits both effects: with fixed-range scaling it fails on GASF images exactly where $\cos$ is flat, and the $\mu$-optimal maps fix this at a cost of $3$--$6$ points in the interior; per-series min--max rescaling avoids the flat region altogether when absolute levels are not needed.
+
+%=====================================================================
+\section{Discussion and Open Problems}
+\label{sec:conclusion}
+
+How invertibly a single-qubit re-uploading circuit can encode a sum is an extremal problem for bounded trigonometric polynomials: maximise $\min g'$ on a half-period subject to $\sup_{\mathbb R}|g|\le1$. Already $n=2$ recovers $71\%$ of the classical optimum, and $n=16$ recovers $96\%$; the remaining gap is provably $O(1/n)$ and, in our data, closes faster. Whether this matters depends on the noise (Section~\ref{sec:noise}).
+
+\paragraph{What this means for Gram-encoding practice.}
+If the image is computed exactly and then stored or quantised, as in classical GAF pipelines and in simulated quantum-inspired encodings, the error is additive and the degree-1 map is a poor choice: $g_{32}$ is $14\times$ more accurate per pixel, and $g_8$ up to $5.1\times$ after joint decoding of clustered features. If pixels are estimated from shots on an ideal device, Proposition~\ref{prop:fisher} shows that $\cos x$ is worst-case optimal per pixel, and with spread data and joint decoding it remains the best realisable map we tested. On a real device this optimality does not survive: any depolarising or readout error gives $\cos x$ zero worst-case Fisher information (Proposition~\ref{prop:hw}), and maps with $\mu>0$ win in the worst case. Three practical recommendations follow. If absolute levels are not needed, per-series min--max rescaling keeps the data away from the flat ends, and in our downstream test it is as good as any map (Table~\ref{tab:downstream}). The rescaled degree-1 map $\sin(c^*(x-\pi/2))$ costs nothing extra and removes the flat ends; and when more gates are affordable, the depth should be chosen from the gate error, $n\approx0.5/\sqrt p$, rather than as large as possible. The optimal maps for a given mixed noise model remain open.
+
+\paragraph{Open problems.}
+(1) The true rate of $\delta_n$, and any lower bound better than $1/n^2$. The Erd\H{o}s-style comparison argument~\cite{Erdos1939Extremum} is one candidate tool. (2) Closed forms or certificates for $n=3,\dots,8$, and an explanation of the period-3 effect. (3) A stable phase finder for random targets at large $n$ (our explicit circuits cover all optimisers up to $n=256$). (4) The optimal rescaling $c^*$ and its rate, and maps that maximise $\min F_{\alpha,\beta}$ for given device noise rather than $\mu$. (5) Downstream tests on real time-series benchmarks, and maps that are both $\mu$-optimal and steep in the interior.
+
+\paragraph{Limitations.} This is a classical simulation of one qubit with $n\le256$. It includes simulated shot, depolarising, readout and quantisation noise, but no device runs, no coherent or drift errors, and no multi-qubit circuits. The downstream test uses one synthetic task and one small CNN, on which per-series min--max GASF matches the best map. The $o(1/n)$ rate is a conjecture based on fits and a pre-registered test, not a theorem, and the numerical values of $\mu_n$ are not interval-certified.
+
+
+\section*{Code and Data Availability}
+All scripts (dense LP, cutting-plane solver, rescaled encodings, stretched-dual bisection, Jackson construction, circuit construction and simulator, noise and joint-decoding study, downstream CNN, fits and figures) and the optimal coefficient vectors $b^{(n)}$ for $n\le256$ are available at \url{TODO-repository-URL}.
+
+\begin{acks}
+%% TODO(authors): add funding (grant numbers) and personal thanks here, or state that no specific funding was received.
+The computations used SciPy with the HiGHS linear-programming solver, mpmath and PyTorch, and ran on a single workstation. Generative AI (Claude, Anthropic) was used to assist with writing code, running the numerical experiments and editing the text. The authors checked the proofs, the code and the results, and take full responsibility for the content of this article.
+\end{acks}
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+
+\appendix
+\section{Proof Details}
+\label{app:proofs}
+
+\paragraph{The case $n=2$.} Write $g(u)=b_1\sin u+b_2\sin2u$, so $g'(u)=b_1\cos u+2b_2\cos2u$. Equalising the slope at $u=0$ and $u=\pm\pi/2$ gives $b_1+2b_2=m$ and $-2b_2=m$, so $b_2=-m/2$ and $b_1=2m$. At an interior critical point of $g_2$, $\cos u^*=(1-\sqrt3)/2$. Imposing $|g_2(u^*)|=1$ fixes $m=\mu_2=2\sqrt2/(3^{1/4}(3+\sqrt3))$. Both sides of the dual identity are linear in $g$, so it suffices to check it on the odd basis $\{\sin u,\sin2u\}$. For even $g$, $g'$ is odd, so both sides vanish. The weights are nonnegative, $\lambda_0\approx0.42265$ and $\lambda_\pm\approx0.28868$, and they sum to $1$. So for any feasible $g$ with slope $\ge m$ on $I$, $m\le\nu(g(u^*)-g(-u^*))\le2\nu=\mu_2$.
+
+\paragraph{Lower bound.} The inequality $|g'(x)|\le n\sqrt{\|g\|_\infty^2-g(x)^2}$ is due to \citet{vanderCorput1935Ungleichungen}. \citet{Erdos1939Extremum} gives a short zero-counting proof, as a lemma for a different problem: the maximal arc length of the graph of a bounded trigonometric polynomial. With $\|g\|_\infty\le1$ and $g'(\pm\pi/2)\ge m$, it gives $|g(\pm\pi/2)|\le\sqrt{1-m^2/n^2}\le1-m^2/(2n^2)$. So $m\pi\le g(\pi/2)-g(-\pi/2)\le2-m^2/n^2$. Taking $m=\mu_n$ gives $\pi\delta_n=2-\pi\mu_n\ge\mu_n^2/n^2$. With $\mu_n\ge\mu_2$ this means $\delta_n\ge0.0656/n^2$.
+
+\paragraph{Upper bound $\delta_n\le16/n$.} Let $N\ge3$ and let $K(t)=(\sin(Nt/2)/\sin(t/2))^4$, a nonnegative even trigonometric polynomial of degree $2(N-1)$ with $\frac1{2\pi}\int_{-\pi}^{\pi}K=(2N^3+N)/3$. Put $J=K/\int K$, $\Lambda(x)=\int_x^\pi J$ for $0\le x\le\pi$ and $\Lambda(x)=0$ for $x>\pi$, and $M=\int_0^\pi\Lambda=\int_0^\pi tJ(t)\,dt$. Fix $\tau>0$ with $\Lambda(\tau)\le1/4$, $B=\pi/2+\tau$, $w=1/2$, and assume $B+w<\pi$. Define the $2\pi$-periodic $f$ by $f(-B)=-1$, $f'=s_0(1+4\Lambda(B-s)+4\Lambda(B+s))$ on $[-B,B]$, $f=1$ on $[B,\pi-w]$, $f'=-1/w$ on $[\pi-w,\pi+w]$ and $f=-1$ on $[\pi+w,2\pi-B]$, where $s_0$ is fixed by $f(B)=1$. Then $f$ is continuous with $|f|\le1$, and $g=f*J$ is a real trigonometric polynomial of degree $\le2(N-1)$ with $|g|\le1$, because $J\ge0$ has mass $1$.
+
+\emph{Slope on $I$.} Let $u\in I$. Then $g'(u)=\int f'(u-t)J(t)\,dt$, and we split $f'$ into three parts. The rise part $s_0\mathbf 1_{[-B,B]}$ contributes $s_0P(u-t\in[-B,B])\ge s_0(1-\Lambda(B-u)-\Lambda(B+u))$, writing $P$ for the probability under $J$. For the compensation part, if $u-B\le t\le0$ then $u-t\in[u,B]$ and $0\le B-u+t\le B-u$. Since $\Lambda$ is nonincreasing, $4s_0\Lambda(B-(u-t))\ge4s_0\Lambda(B-u)$. Integrating over this range, which has probability $\tfrac12-\Lambda(B-u)$, and arguing symmetrically for $0\le t\le u+B$ with the term $\Lambda(B+s)$ gives
+\[
+(\text{compensation})*J(u)\ \ge\ 4s_0\sum_\pm\Lambda(B\mp u)\bigl(\tfrac12-\Lambda(B\mp u)\bigr)\ \ge\ s_0\sum_\pm\Lambda(B\mp u),
+\]
+because $B\mp u\ge\tau$ gives $\Lambda(B\mp u)\le1/4$. For the fall part, $u-t\in[\pi-w,\pi+w]$ forces $|t|\ge\pi/2-w$, so it contributes at least $-(2/w)\Lambda(\pi/2-w)$. Altogether $g'\ge s_0-(2/w)\Lambda(\pi/2-w)$ on $I$.
+
+\emph{Budget.} The rise from $-1$ to $1$ gives $2=2Bs_0+4s_0\int_{-B}^{B}(\Lambda(B-s)+\Lambda(B+s))\,ds\le2s_0(B+4M)$, so $s_0\ge1/(\pi/2+\tau+4M)$. Since $2/\pi-1/(\pi/2+X)\le4X/\pi^2$, we get
+\[
+\delta_n\ \le\ \frac{4}{\pi^2}\,(\tau+4M)+4\Lambda(\tfrac\pi2-\tfrac12).
+\]
+
+\emph{Kernel estimates.} On $[0,\pi]$ we have $\sin(t/2)\ge t/\pi$, so $K(t)\le\pi^4\sin^4(Nt/2)/t^4$. Hence
+\[
+\int_0^\pi tK\le\pi^4\Bigl(\frac N2\Bigr)^2\int_0^\infty\frac{\sin^4y}{y^3}\,dy=\frac{\pi^4N^2\ln2}{4},
+\qquad
+\int_x^\pi K\le\frac{\pi^4}{3x^3}.
+\]
+Dividing by $\int K=2\pi(2N^3+N)/3$ gives $M\le3\pi^3\ln2/(16N)<4.03/N$ and $\Lambda(x)\le\pi^3/(4N^3x^3)$. So $\tau=\pi/N$ is admissible, $B+w<\pi$ holds for $N\ge3$, and $\Lambda(\pi/2-1/2)\le6.31/N^3$. This yields $\delta_n\le7.81/N+25.3/N^3$. Choosing $N=\lfloor n/2\rfloor+1\ge(n+1)/2$ gives $\delta_n\le15.6/(n+1)+202/(n+1)^3\le16/n$ for $n\ge26$. For $n\le25$ the bound holds trivially, since $\delta_n\le2/\pi<16/n$. The identity $\int_0^\infty\sin^4y/y^3\,dy=\ln2$ and the normalisation of $K$ are classical; we also checked both numerically.
+
+\section{Further Numerical Observations}
+\label{app:numerics}
+
+\paragraph{Mechanism test.}
+Does the negative swing on the return arc drive the decrease of $n\delta_n$? We add the constraint $g\ge0$ on the return arc. This raises $n\delta_n$ by only $\approx0.025$, and $n\delta_n$ still decreases (Table~\ref{tab:ablation}). So the swing is not what makes $n\delta_n$ decrease.
+
+
+\begin{table}[t]
+\centering\small
+\caption{Mechanism test: $n\delta_n$ with and without forbidding the negative swing on the return arc.}
+\label{tab:ablation}
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{lcccccc}
+\toprule
+$n$ & 8 & 16 & 32 & 48 & 64 & 96\\
+\midrule
+free & 0.4088 & 0.3779 & 0.3579 & 0.3374 & 0.3323 & 0.3192\\
+$g\ge0$ on ret. & 0.4217 & 0.4038 & 0.3811 & 0.3709 & 0.3608 & 0.3430\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\paragraph{Why local certificates stall.}
+We tried two certificates that only look at the corners. Both give only $1/n^2$. The first is Theorem~\ref{thm:bounds}. The second is a stretched-interval dual: a positive measure on $I$ with the moments of the uniform measure on $[-b,b]$. Via the Luk\'acs representation~\cite{Dumitrescu2007Positive}, this dual exists iff an $n\times n$ Toeplitz matrix is positive semidefinite, and it gives $\mu_n\le1/b_n$. In 80-digit arithmetic, $b_n-\pi/2=0.568$, $0.140$, $0.0639$, $0.0187$, $0.0051$, $0.0023$ for $n=2,5,8,16,32,48$, which is $\Theta(1/n^2)$. The true LP dual (for $n=4,8,16$) looks different. It puts nearly uniform slope weights on $I$, two dominant bound atoms at $u\approx\pm(\pi/2+1.1/n)$, and small but nonzero weights ($\sim10^{-4}$) where $g$ touches $\pm1$ on the return arc. A proof of a better rate will probably have to couple the corners to the return region. We have not proved that every local argument must fail.
+
+
+\end{document}

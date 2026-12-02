@@ -1,0 +1,752 @@
+{
+ "uniform | cos (n=1, GAF) | S=1000": {
+  "kind": "uniform",
+  "map": "cos (n=1, GAF)",
+  "setting": "S=1000",
+  "rmse_joint": 0.008143569121351663,
+  "rmse_diag": 0.01600656644147764,
+  "worst_coord_joint": 0.008481612625491021,
+  "p95_joint": 0.01599661051759978,
+  "crb_rms": 0.0073431307102249585
+ },
+ "uniform | cos (n=1, GAF) | S=100000": {
+  "kind": "uniform",
+  "map": "cos (n=1, GAF)",
+  "setting": "S=100000",
+  "rmse_joint": 0.0008339742435536274,
+  "rmse_diag": 0.0015980087083403735,
+  "worst_coord_joint": 0.0008689331900959118,
+  "p95_joint": 0.0016375114947948018,
+  "crb_rms": 0.0007343130710224959
+ },
+ "uniform | cos (n=1, GAF) | S=1000, 8-bit": {
+  "kind": "uniform",
+  "map": "cos (n=1, GAF)",
+  "setting": "S=1000, 8-bit",
+  "rmse_joint": 0.008227601028144143,
+  "rmse_diag": 0.01687016966902446,
+  "worst_coord_joint": 0.008731176939110203,
+  "p95_joint": 0.016215555049852167,
+  "crb_rms": 0.007460526610373183
+ },
+ "uniform | cos (n=1, GAF) | S=100000, 8-bit": {
+  "kind": "uniform",
+  "map": "cos (n=1, GAF)",
+  "setting": "S=100000, 8-bit",
+  "rmse_joint": 0.0010638963403411471,
+  "rmse_diag": 0.007107942269735892,
+  "worst_coord_joint": 0.0011227052221374325,
+  "p95_joint": 0.002086804510872697,
+  "crb_rms": 0.0010459202829593765
+ },
+ "uniform | cos (n=1, GAF) | S=inf, 8-bit": {
+  "kind": "uniform",
+  "map": "cos (n=1, GAF)",
+  "setting": "S=inf, 8-bit",
+  "rmse_joint": 0.000670908060506116,
+  "rmse_diag": 0.006836829215672066,
+  "worst_coord_joint": 0.0007351090458319745,
+  "p95_joint": 0.0013107259225319159,
+  "crb_rms": 0.0006759600999687394
+ },
+ "uniform | g2 | S=1000": {
+  "kind": "uniform",
+  "map": "g2",
+  "setting": "S=1000",
+  "rmse_joint": 0.012067222003940201,
+  "rmse_diag": 0.02449380808952909,
+  "worst_coord_joint": 0.013416774881765986,
+  "p95_joint": 0.023803154826383233,
+  "crb_rms": 0.011778991977617751
+ },
+ "uniform | g2 | S=100000": {
+  "kind": "uniform",
+  "map": "g2",
+  "setting": "S=100000",
+  "rmse_joint": 0.0012119374063426782,
+  "rmse_diag": 0.002507734811176841,
+  "worst_coord_joint": 0.001284668199215805,
+  "p95_joint": 0.002389309342275779,
+  "crb_rms": 0.0011778991977617749
+ },
+ "uniform | g2 | S=1000, 8-bit": {
+  "kind": "uniform",
+  "map": "g2",
+  "setting": "S=1000, 8-bit",
+  "rmse_joint": 0.01215056863713782,
+  "rmse_diag": 0.024596777523362156,
+  "worst_coord_joint": 0.01319830063399925,
+  "p95_joint": 0.02408401107317082,
+  "crb_rms": 0.011819188575695224
+ },
+ "uniform | g2 | S=100000, 8-bit": {
+  "kind": "uniform",
+  "map": "g2",
+  "setting": "S=100000, 8-bit",
+  "rmse_joint": 0.001509365971565246,
+  "rmse_diag": 0.0031535103572383847,
+  "worst_coord_joint": 0.0015635334545974332,
+  "p95_joint": 0.00295966586602577,
+  "crb_rms": 0.001518469830457285
+ },
+ "uniform | g2 | S=inf, 8-bit": {
+  "kind": "uniform",
+  "map": "g2",
+  "setting": "S=inf, 8-bit",
+  "rmse_joint": 0.0009430232696853394,
+  "rmse_diag": 0.002017757876677582,
+  "worst_coord_joint": 0.0011174705501895384,
+  "p95_joint": 0.0018224383971247686,
+  "crb_rms": 0.0009425479341043703
+ },
+ "uniform | g8 | S=1000": {
+  "kind": "uniform",
+  "map": "g8",
+  "setting": "S=1000",
+  "rmse_joint": 0.011352570459002238,
+  "rmse_diag": 0.02273087406353903,
+  "worst_coord_joint": 0.011842303161594538,
+  "p95_joint": 0.02235045870871703,
+  "crb_rms": 0.010867507662762576
+ },
+ "uniform | g8 | S=100000": {
+  "kind": "uniform",
+  "map": "g8",
+  "setting": "S=100000",
+  "rmse_joint": 0.0011182170412440946,
+  "rmse_diag": 0.002248283314684909,
+  "worst_coord_joint": 0.0011655643937632779,
+  "p95_joint": 0.0021942070365813205,
+  "crb_rms": 0.0010867507662762575
+ },
+ "uniform | g8 | S=1000, 8-bit": {
+  "kind": "uniform",
+  "map": "g8",
+  "setting": "S=1000, 8-bit",
+  "rmse_joint": 0.011265875000312838,
+  "rmse_diag": 0.022427829109588415,
+  "worst_coord_joint": 0.011781233051646285,
+  "p95_joint": 0.022195701854554075,
+  "crb_rms": 0.010906587137008985
+ },
+ "uniform | g8 | S=100000, 8-bit": {
+  "kind": "uniform",
+  "map": "g8",
+  "setting": "S=100000, 8-bit",
+  "rmse_joint": 0.0014173071906137486,
+  "rmse_diag": 0.0029107347304958495,
+  "worst_coord_joint": 0.0014777137039850697,
+  "p95_joint": 0.0027654632664136296,
+  "crb_rms": 0.0014120325257536066
+ },
+ "uniform | g8 | S=inf, 8-bit": {
+  "kind": "uniform",
+  "map": "g8",
+  "setting": "S=inf, 8-bit",
+  "rmse_joint": 0.0008678263683514813,
+  "rmse_diag": 0.001825145311958413,
+  "worst_coord_joint": 0.0009243725998994726,
+  "p95_joint": 0.0016516386572995847,
+  "crb_rms": 0.0008822102879385374
+ },
+ "uniform | g32 | S=1000": {
+  "kind": "uniform",
+  "map": "g32",
+  "setting": "S=1000",
+  "rmse_joint": 0.010453274434896685,
+  "rmse_diag": 0.02090602841818509,
+  "worst_coord_joint": 0.011113260311192035,
+  "p95_joint": 0.020855417810701785,
+  "crb_rms": 0.010095844711138583
+ },
+ "uniform | g32 | S=100000": {
+  "kind": "uniform",
+  "map": "g32",
+  "setting": "S=100000",
+  "rmse_joint": 0.0010574234120683437,
+  "rmse_diag": 0.0021064837776701185,
+  "worst_coord_joint": 0.001101173029601662,
+  "p95_joint": 0.0021048384623405356,
+  "crb_rms": 0.0010095844711138584
+ },
+ "uniform | g32 | S=1000, 8-bit": {
+  "kind": "uniform",
+  "map": "g32",
+  "setting": "S=1000, 8-bit",
+  "rmse_joint": 0.01054853792741123,
+  "rmse_diag": 0.020909622361364403,
+  "worst_coord_joint": 0.011299042590576425,
+  "p95_joint": 0.020647140054849727,
+  "crb_rms": 0.0101359930956928
+ },
+ "uniform | g32 | S=100000, 8-bit": {
+  "kind": "uniform",
+  "map": "g32",
+  "setting": "S=100000, 8-bit",
+  "rmse_joint": 0.001350169919027243,
+  "rmse_diag": 0.002750634153680193,
+  "worst_coord_joint": 0.0014284539154311587,
+  "p95_joint": 0.002622220262811936,
+  "crb_rms": 0.001329785908089069
+ },
+ "uniform | g32 | S=inf, 8-bit": {
+  "kind": "uniform",
+  "map": "g32",
+  "setting": "S=inf, 8-bit",
+  "rmse_joint": 0.0008037809032852603,
+  "rmse_diag": 0.0017535396800568669,
+  "worst_coord_joint": 0.0009004468978017467,
+  "p95_joint": 0.00152686949324356,
+  "crb_rms": 0.0008387692594612672
+ },
+ "uniform | ramp (classical ref.) | S=1000": {
+  "kind": "uniform",
+  "map": "ramp (classical ref.)",
+  "setting": "S=1000",
+  "rmse_joint": 0.010277215441518833,
+  "rmse_diag": 0.020614334612680127,
+  "worst_coord_joint": 0.01085281435647413,
+  "p95_joint": 0.020242869374127465,
+  "crb_rms": 0.00984087999522324
+ },
+ "uniform | ramp (classical ref.) | S=100000": {
+  "kind": "uniform",
+  "map": "ramp (classical ref.)",
+  "setting": "S=100000",
+  "rmse_joint": 0.0010329892812483816,
+  "rmse_diag": 0.002051778745318166,
+  "worst_coord_joint": 0.0010775919726866443,
+  "p95_joint": 0.0020222260736956024,
+  "crb_rms": 0.0009840879995223239
+ },
+ "uniform | ramp (classical ref.) | S=1000, 8-bit": {
+  "kind": "uniform",
+  "map": "ramp (classical ref.)",
+  "setting": "S=1000, 8-bit",
+  "rmse_joint": 0.01029565849873438,
+  "rmse_diag": 0.020503229518768432,
+  "worst_coord_joint": 0.010863478671981829,
+  "p95_joint": 0.020277109424392592,
+  "crb_rms": 0.009882608372237532
+ },
+ "uniform | ramp (classical ref.) | S=100000, 8-bit": {
+  "kind": "uniform",
+  "map": "ramp (classical ref.)",
+  "setting": "S=100000, 8-bit",
+  "rmse_joint": 0.0013286430903054858,
+  "rmse_diag": 0.00271549079397589,
+  "worst_coord_joint": 0.0013921315761403295,
+  "p95_joint": 0.002593329320379028,
+  "crb_rms": 0.0013049142207545853
+ },
+ "uniform | ramp (classical ref.) | S=inf, 8-bit": {
+  "kind": "uniform",
+  "map": "ramp (classical ref.)",
+  "setting": "S=inf, 8-bit",
+  "rmse_joint": 0.0008272632195937442,
+  "rmse_diag": 0.0017856180172649114,
+  "worst_coord_joint": 0.0009588169230414383,
+  "p95_joint": 0.0016668195291535213,
+  "crb_rms": 0.0008258483931214548
+ },
+ "low cluster | cos (n=1, GAF) | S=1000": {
+  "kind": "low cluster",
+  "map": "cos (n=1, GAF)",
+  "setting": "S=1000",
+  "rmse_joint": 0.00848598174162503,
+  "rmse_diag": 0.01705016831751814,
+  "worst_coord_joint": 0.008877457265824186,
+  "p95_joint": 0.01665054990637638,
+  "crb_rms": 0.007343130707542365
+ },
+ "low cluster | cos (n=1, GAF) | S=100000": {
+  "kind": "low cluster",
+  "map": "cos (n=1, GAF)",
+  "setting": "S=100000",
+  "rmse_joint": 0.0008772727595105555,
+  "rmse_diag": 0.0015747531097764372,
+  "worst_coord_joint": 0.0009163532737854809,
+  "p95_joint": 0.0017219077301459948,
+  "crb_rms": 0.0007343130707542363
+ },
+ "low cluster | cos (n=1, GAF) | S=1000, 8-bit": {
+  "kind": "low cluster",
+  "map": "cos (n=1, GAF)",
+  "setting": "S=1000, 8-bit",
+  "rmse_joint": 0.00913820353106688,
+  "rmse_diag": 0.021044834318468222,
+  "worst_coord_joint": 0.009759815944956587,
+  "p95_joint": 0.01802866511586241,
+  "crb_rms": 0.008867726155095089
+ },
+ "low cluster | cos (n=1, GAF) | S=100000, 8-bit": {
+  "kind": "low cluster",
+  "map": "cos (n=1, GAF)",
+  "setting": "S=100000, 8-bit",
+  "rmse_joint": 0.004035755621106137,
+  "rmse_diag": 0.014962307062653401,
+  "worst_coord_joint": 0.004872860796337979,
+  "p95_joint": 0.00809820458666647,
+  "crb_rms": 0.004144678247618932
+ },
+ "low cluster | cos (n=1, GAF) | S=inf, 8-bit": {
+  "kind": "low cluster",
+  "map": "cos (n=1, GAF)",
+  "setting": "S=inf, 8-bit",
+  "rmse_joint": 0.003908701099200068,
+  "rmse_diag": 0.01500613096477661,
+  "worst_coord_joint": 0.004754137414428327,
+  "p95_joint": 0.00765029800777016,
+  "crb_rms": 0.00405338012890538
+ },
+ "low cluster | g2 | S=1000": {
+  "kind": "low cluster",
+  "map": "g2",
+  "setting": "S=1000",
+  "rmse_joint": 0.007157528606340363,
+  "rmse_diag": 0.015108913405176096,
+  "worst_coord_joint": 0.007539471614764448,
+  "p95_joint": 0.014065021131762563,
+  "crb_rms": 0.007183307179556023
+ },
+ "low cluster | g2 | S=100000": {
+  "kind": "low cluster",
+  "map": "g2",
+  "setting": "S=100000",
+  "rmse_joint": 0.0007236056921583797,
+  "rmse_diag": 0.0015624665577009802,
+  "worst_coord_joint": 0.0007845497546480065,
+  "p95_joint": 0.0014100653625341824,
+  "crb_rms": 0.0007183307179556023
+ },
+ "low cluster | g2 | S=1000, 8-bit": {
+  "kind": "low cluster",
+  "map": "g2",
+  "setting": "S=1000, 8-bit",
+  "rmse_joint": 0.007223800610715013,
+  "rmse_diag": 0.014992460645528503,
+  "worst_coord_joint": 0.007471175349879666,
+  "p95_joint": 0.014341543274024197,
+  "crb_rms": 0.007244646364790397
+ },
+ "low cluster | g2 | S=100000, 8-bit": {
+  "kind": "low cluster",
+  "map": "g2",
+  "setting": "S=100000, 8-bit",
+  "rmse_joint": 0.0011807298883048725,
+  "rmse_diag": 0.002470665359580939,
+  "worst_coord_joint": 0.0012475339787659202,
+  "p95_joint": 0.002329784343972013,
+  "crb_rms": 0.0011796805349417066
+ },
+ "low cluster | g2 | S=inf, 8-bit": {
+  "kind": "low cluster",
+  "map": "g2",
+  "setting": "S=inf, 8-bit",
+  "rmse_joint": 0.0009575243067834529,
+  "rmse_diag": 0.001997474143140868,
+  "worst_coord_joint": 0.0011279824694872178,
+  "p95_joint": 0.0018586595029313117,
+  "crb_rms": 0.0009328920108217473
+ },
+ "low cluster | g8 | S=1000": {
+  "kind": "low cluster",
+  "map": "g8",
+  "setting": "S=1000",
+  "rmse_joint": 0.005772059807588177,
+  "rmse_diag": 0.012747845883872995,
+  "worst_coord_joint": 0.006130863475012006,
+  "p95_joint": 0.01132828715831319,
+  "crb_rms": 0.005700944901709535
+ },
+ "low cluster | g8 | S=100000": {
+  "kind": "low cluster",
+  "map": "g8",
+  "setting": "S=100000",
+  "rmse_joint": 0.0005752652264397473,
+  "rmse_diag": 0.0012565217791505082,
+  "worst_coord_joint": 0.0006175503958394347,
+  "p95_joint": 0.0011345175365611092,
+  "crb_rms": 0.0005700944901709535
+ },
+ "low cluster | g8 | S=1000, 8-bit": {
+  "kind": "low cluster",
+  "map": "g8",
+  "setting": "S=1000, 8-bit",
+  "rmse_joint": 0.005870936879277882,
+  "rmse_diag": 0.0125354100638836,
+  "worst_coord_joint": 0.006143310838173093,
+  "p95_joint": 0.011410489691203344,
+  "crb_rms": 0.00575735343530439
+ },
+ "low cluster | g8 | S=100000, 8-bit": {
+  "kind": "low cluster",
+  "map": "g8",
+  "setting": "S=100000, 8-bit",
+  "rmse_joint": 0.0009769376560263888,
+  "rmse_diag": 0.0021367662326544795,
+  "worst_coord_joint": 0.0010282649115135503,
+  "p95_joint": 0.0019191111828216242,
+  "crb_rms": 0.0009776606416671287
+ },
+ "low cluster | g8 | S=inf, 8-bit": {
+  "kind": "low cluster",
+  "map": "g8",
+  "setting": "S=inf, 8-bit",
+  "rmse_joint": 0.0007871592378858417,
+  "rmse_diag": 0.0017466648803368709,
+  "worst_coord_joint": 0.000883148190538049,
+  "p95_joint": 0.0015504468776777912,
+  "crb_rms": 0.0007897345008463113
+ },
+ "low cluster | g32 | S=1000": {
+  "kind": "low cluster",
+  "map": "g32",
+  "setting": "S=1000",
+  "rmse_joint": 0.005201195057838196,
+  "rmse_diag": 0.011370497166559931,
+  "worst_coord_joint": 0.0055090556342802955,
+  "p95_joint": 0.010387859717861795,
+  "crb_rms": 0.005104153711413637
+ },
+ "low cluster | g32 | S=100000": {
+  "kind": "low cluster",
+  "map": "g32",
+  "setting": "S=100000",
+  "rmse_joint": 0.0005222986993230796,
+  "rmse_diag": 0.0011360582180910705,
+  "worst_coord_joint": 0.0005439859183299943,
+  "p95_joint": 0.0010483636305935649,
+  "crb_rms": 0.0005104153711413638
+ },
+ "low cluster | g32 | S=1000, 8-bit": {
+  "kind": "low cluster",
+  "map": "g32",
+  "setting": "S=1000, 8-bit",
+  "rmse_joint": 0.005226773277463806,
+  "rmse_diag": 0.011339147924440279,
+  "worst_coord_joint": 0.005645289588433791,
+  "p95_joint": 0.010408305243697836,
+  "crb_rms": 0.005175858245695499
+ },
+ "low cluster | g32 | S=100000, 8-bit": {
+  "kind": "low cluster",
+  "map": "g32",
+  "setting": "S=100000, 8-bit",
+  "rmse_joint": 0.0009843092231546144,
+  "rmse_diag": 0.0020875315483821024,
+  "worst_coord_joint": 0.0010601858901034599,
+  "p95_joint": 0.0019261036019673872,
+  "crb_rms": 0.0009770221655001948
+ },
+ "low cluster | g32 | S=inf, 8-bit": {
+  "kind": "low cluster",
+  "map": "g32",
+  "setting": "S=inf, 8-bit",
+  "rmse_joint": 0.0007966884953711932,
+  "rmse_diag": 0.001774288772071762,
+  "worst_coord_joint": 0.0009503855611495139,
+  "p95_joint": 0.0014991723537505844,
+  "crb_rms": 0.0008257725391168201
+ },
+ "low cluster | ramp (classical ref.) | S=1000": {
+  "kind": "low cluster",
+  "map": "ramp (classical ref.)",
+  "setting": "S=1000",
+  "rmse_joint": 0.004906713830328837,
+  "rmse_diag": 0.010562288167842698,
+  "worst_coord_joint": 0.005092266750648299,
+  "p95_joint": 0.009752392219448586,
+  "crb_rms": 0.004691083044155796
+ },
+ "low cluster | ramp (classical ref.) | S=100000": {
+  "kind": "low cluster",
+  "map": "ramp (classical ref.)",
+  "setting": "S=100000",
+  "rmse_joint": 0.00048816658787592166,
+  "rmse_diag": 0.0010740543029997775,
+  "worst_coord_joint": 0.0005041290295209413,
+  "p95_joint": 0.000977229101319054,
+  "crb_rms": 0.00046910830441557953
+ },
+ "low cluster | ramp (classical ref.) | S=1000, 8-bit": {
+  "kind": "low cluster",
+  "map": "ramp (classical ref.)",
+  "setting": "S=1000, 8-bit",
+  "rmse_joint": 0.005028862563779827,
+  "rmse_diag": 0.01060750328556811,
+  "worst_coord_joint": 0.0052887006801317525,
+  "p95_joint": 0.00996330402290073,
+  "crb_rms": 0.004774673824135441
+ },
+ "low cluster | ramp (classical ref.) | S=100000, 8-bit": {
+  "kind": "low cluster",
+  "map": "ramp (classical ref.)",
+  "setting": "S=100000, 8-bit",
+  "rmse_joint": 0.0009633347549397877,
+  "rmse_diag": 0.002054080549683147,
+  "worst_coord_joint": 0.0010234722612475558,
+  "p95_joint": 0.0019035820215462795,
+  "crb_rms": 0.0009585727471269112
+ },
+ "low cluster | ramp (classical ref.) | S=inf, 8-bit": {
+  "kind": "low cluster",
+  "map": "ramp (classical ref.)",
+  "setting": "S=inf, 8-bit",
+  "rmse_joint": 0.000799291009316211,
+  "rmse_diag": 0.001753723704272434,
+  "worst_coord_joint": 0.0008969376064034303,
+  "p95_joint": 0.0015158515026380173,
+  "crb_rms": 0.0008258483931214548
+ },
+ "two-sided | cos (n=1, GAF) | S=1000": {
+  "kind": "two-sided",
+  "map": "cos (n=1, GAF)",
+  "setting": "S=1000",
+  "rmse_joint": 0.011575632526153906,
+  "rmse_diag": 0.016942147627729515,
+  "worst_coord_joint": 0.01229263308924376,
+  "p95_joint": 0.023046293560318714,
+  "crb_rms": 0.007343130710225194
+ },
+ "two-sided | cos (n=1, GAF) | S=100000": {
+  "kind": "two-sided",
+  "map": "cos (n=1, GAF)",
+  "setting": "S=100000",
+  "rmse_joint": 0.0011598496912324954,
+  "rmse_diag": 0.0015901060322537702,
+  "worst_coord_joint": 0.0012080282134443675,
+  "p95_joint": 0.002310428001457102,
+  "crb_rms": 0.0007343130710225195
+ },
+ "two-sided | cos (n=1, GAF) | S=1000, 8-bit": {
+  "kind": "two-sided",
+  "map": "cos (n=1, GAF)",
+  "setting": "S=1000, 8-bit",
+  "rmse_joint": 0.011724699373076443,
+  "rmse_diag": 0.021256922462809545,
+  "worst_coord_joint": 0.01256561771763832,
+  "p95_joint": 0.023412698894781356,
+  "crb_rms": 0.008216573567734817
+ },
+ "two-sided | cos (n=1, GAF) | S=100000, 8-bit": {
+  "kind": "two-sided",
+  "map": "cos (n=1, GAF)",
+  "setting": "S=100000, 8-bit",
+  "rmse_joint": 0.0016118577192898056,
+  "rmse_diag": 0.015392494179692113,
+  "worst_coord_joint": 0.0017113865236117849,
+  "p95_joint": 0.0031884378708212256,
+  "crb_rms": 0.0016134694908192843
+ },
+ "two-sided | cos (n=1, GAF) | S=inf, 8-bit": {
+  "kind": "two-sided",
+  "map": "cos (n=1, GAF)",
+  "setting": "S=inf, 8-bit",
+  "rmse_joint": 0.0011493651845208746,
+  "rmse_diag": 0.015232338973592673,
+  "worst_coord_joint": 0.001343842697597385,
+  "p95_joint": 0.0021987862974986523,
+  "crb_rms": 0.0011740189073895018
+ },
+ "two-sided | g2 | S=1000": {
+  "kind": "two-sided",
+  "map": "g2",
+  "setting": "S=1000",
+  "rmse_joint": 0.0098554630574287,
+  "rmse_diag": 0.015062202682591182,
+  "worst_coord_joint": 0.0102986236611883,
+  "p95_joint": 0.019297225439784044,
+  "crb_rms": 0.008752337451839547
+ },
+ "two-sided | g2 | S=100000": {
+  "kind": "two-sided",
+  "map": "g2",
+  "setting": "S=100000",
+  "rmse_joint": 0.0010107683352895348,
+  "rmse_diag": 0.0015297532004842503,
+  "worst_coord_joint": 0.001064069075527542,
+  "p95_joint": 0.001998462196584985,
+  "crb_rms": 0.0008752337451839548
+ },
+ "two-sided | g2 | S=1000, 8-bit": {
+  "kind": "two-sided",
+  "map": "g2",
+  "setting": "S=1000, 8-bit",
+  "rmse_joint": 0.009908906343178347,
+  "rmse_diag": 0.015193349750079252,
+  "worst_coord_joint": 0.010456674788108794,
+  "p95_joint": 0.01948354333773003,
+  "crb_rms": 0.008821472366479491
+ },
+ "two-sided | g2 | S=100000, 8-bit": {
+  "kind": "two-sided",
+  "map": "g2",
+  "setting": "S=100000, 8-bit",
+  "rmse_joint": 0.0014421643104224717,
+  "rmse_diag": 0.002538462509239404,
+  "worst_coord_joint": 0.0015268748922222571,
+  "p95_joint": 0.0028311058469438124,
+  "crb_rms": 0.0013756940892722975
+ },
+ "two-sided | g2 | S=inf, 8-bit": {
+  "kind": "two-sided",
+  "map": "g2",
+  "setting": "S=inf, 8-bit",
+  "rmse_joint": 0.0010027782067933016,
+  "rmse_diag": 0.0020093545370701727,
+  "worst_coord_joint": 0.0011713711578763752,
+  "p95_joint": 0.002026425984721703,
+  "crb_rms": 0.0010066555886178022
+ },
+ "two-sided | g8 | S=1000": {
+  "kind": "two-sided",
+  "map": "g8",
+  "setting": "S=1000",
+  "rmse_joint": 0.008331690076655499,
+  "rmse_diag": 0.012383721043083808,
+  "worst_coord_joint": 0.008588103558697399,
+  "p95_joint": 0.016383554633033457,
+  "crb_rms": 0.006870552059904415
+ },
+ "two-sided | g8 | S=100000": {
+  "kind": "two-sided",
+  "map": "g8",
+  "setting": "S=100000",
+  "rmse_joint": 0.0008284083400233623,
+  "rmse_diag": 0.0012430668399940159,
+  "worst_coord_joint": 0.0008823809953129353,
+  "p95_joint": 0.0016305192888214327,
+  "crb_rms": 0.0006870552059904415
+ },
+ "two-sided | g8 | S=1000, 8-bit": {
+  "kind": "two-sided",
+  "map": "g8",
+  "setting": "S=1000, 8-bit",
+  "rmse_joint": 0.008254274961555334,
+  "rmse_diag": 0.01275384496830048,
+  "worst_coord_joint": 0.008790777741628628,
+  "p95_joint": 0.016120246789903227,
+  "crb_rms": 0.006933831362031345
+ },
+ "two-sided | g8 | S=100000, 8-bit": {
+  "kind": "two-sided",
+  "map": "g8",
+  "setting": "S=100000, 8-bit",
+  "rmse_joint": 0.0011793405483904074,
+  "rmse_diag": 0.0021643575436030155,
+  "worst_coord_joint": 0.0012336234362687992,
+  "p95_joint": 0.002328812862639904,
+  "crb_rms": 0.0011208543051824474
+ },
+ "two-sided | g8 | S=inf, 8-bit": {
+  "kind": "two-sided",
+  "map": "g8",
+  "setting": "S=inf, 8-bit",
+  "rmse_joint": 0.0008458168544333576,
+  "rmse_diag": 0.0017557838030885081,
+  "worst_coord_joint": 0.0010341680642281354,
+  "p95_joint": 0.0015987812930484467,
+  "crb_rms": 0.0008284557858436248
+ },
+ "two-sided | g32 | S=1000": {
+  "kind": "two-sided",
+  "map": "g32",
+  "setting": "S=1000",
+  "rmse_joint": 0.008129974108011162,
+  "rmse_diag": 0.011110007944951093,
+  "worst_coord_joint": 0.008601312486761327,
+  "p95_joint": 0.015966490886463732,
+  "crb_rms": 0.006114839751240618
+ },
+ "two-sided | g32 | S=100000": {
+  "kind": "two-sided",
+  "map": "g32",
+  "setting": "S=100000",
+  "rmse_joint": 0.0008186931629782976,
+  "rmse_diag": 0.0011265158357402095,
+  "worst_coord_joint": 0.0008603544391610809,
+  "p95_joint": 0.001616309401957734,
+  "crb_rms": 0.0006114839751240618
+ },
+ "two-sided | g32 | S=1000, 8-bit": {
+  "kind": "two-sided",
+  "map": "g32",
+  "setting": "S=1000, 8-bit",
+  "rmse_joint": 0.008220132215635301,
+  "rmse_diag": 0.011041604790984228,
+  "worst_coord_joint": 0.008688837874222416,
+  "p95_joint": 0.016205278312371826,
+  "crb_rms": 0.006195628084680757
+ },
+ "two-sided | g32 | S=100000, 8-bit": {
+  "kind": "two-sided",
+  "map": "g32",
+  "setting": "S=100000, 8-bit",
+  "rmse_joint": 0.0011744663200113658,
+  "rmse_diag": 0.0020759604715228403,
+  "worst_coord_joint": 0.0012500893574878965,
+  "p95_joint": 0.0022694143389650474,
+  "crb_rms": 0.0010970013409434165
+ },
+ "two-sided | g32 | S=inf, 8-bit": {
+  "kind": "two-sided",
+  "map": "g32",
+  "setting": "S=inf, 8-bit",
+  "rmse_joint": 0.0008088130092334401,
+  "rmse_diag": 0.0017430831146716876,
+  "worst_coord_joint": 0.0009414683854945961,
+  "p95_joint": 0.0015882392670241018,
+  "crb_rms": 0.0008294880882300154
+ },
+ "two-sided | ramp (classical ref.) | S=1000": {
+  "kind": "two-sided",
+  "map": "ramp (classical ref.)",
+  "setting": "S=1000",
+  "rmse_joint": 0.008080414235672136,
+  "rmse_diag": 0.01049022512890084,
+  "worst_coord_joint": 0.00845270535716363,
+  "p95_joint": 0.016160609991618058,
+  "crb_rms": 0.005653915233533829
+ },
+ "two-sided | ramp (classical ref.) | S=100000": {
+  "kind": "two-sided",
+  "map": "ramp (classical ref.)",
+  "setting": "S=100000",
+  "rmse_joint": 0.0008099382338607743,
+  "rmse_diag": 0.0010400686338195605,
+  "worst_coord_joint": 0.0008467627578869235,
+  "p95_joint": 0.0016008840198109984,
+  "crb_rms": 0.0005653915233533829
+ },
+ "two-sided | ramp (classical ref.) | S=1000, 8-bit": {
+  "kind": "two-sided",
+  "map": "ramp (classical ref.)",
+  "setting": "S=1000, 8-bit",
+  "rmse_joint": 0.008076480282740037,
+  "rmse_diag": 0.010588612471243727,
+  "worst_coord_joint": 0.008760987224799562,
+  "p95_joint": 0.015993989840672875,
+  "crb_rms": 0.0057502030576794035
+ },
+ "two-sided | ramp (classical ref.) | S=100000, 8-bit": {
+  "kind": "two-sided",
+  "map": "ramp (classical ref.)",
+  "setting": "S=100000, 8-bit",
+  "rmse_joint": 0.001166522645401904,
+  "rmse_diag": 0.002048761054735234,
+  "worst_coord_joint": 0.0012294914004532538,
+  "p95_joint": 0.0022861062858001067,
+  "crb_rms": 0.0010798458352504134
+ },
+ "two-sided | ramp (classical ref.) | S=inf, 8-bit": {
+  "kind": "two-sided",
+  "map": "ramp (classical ref.)",
+  "setting": "S=inf, 8-bit",
+  "rmse_joint": 0.0008070338584930884,
+  "rmse_diag": 0.001754595643889717,
+  "worst_coord_joint": 0.0009511044377411258,
+  "p95_joint": 0.0015427232950557407,
+  "crb_rms": 0.0008258483931214548
+ }
+}

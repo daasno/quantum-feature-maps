@@ -1,0 +1,1 @@
+- v2 (2026-12-01): W1 framing (dequantization/readout faithfulness, prop:bilip, Claim 1 demoted) + downstream CNN table (tab_downstream.tex); extremiser figure moved to appendix; checklist Q6/Q7/Q8 updated. Backup: main_before_downstream.tex.

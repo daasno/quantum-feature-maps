@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering\small
+\caption{Downstream test (\status{numerical}): test accuracy of the same small CNN trained on Gram images $G_{ij}=g(\arccos\tilde x_i+\arccos\tilde x_j)$ of length-$32$ series (bump vs.\ no bump; $4000$ train, $2000$ test; mean $\pm$ sample std over $5$ seeds, which change the data, the initialisation and the noise draw). \emph{Edge}: series confined to $\tilde x\in[0,0.1]$, so angle sums lie near $\pi$, where $\cos$ is flat; \emph{mid}: $\tilde x\in[0.45,0.55]$. \emph{8-bit}: exact pixels stored with $8$ bits. \emph{hw}: calibrated estimates from $S=10^5$ shots with depolarising error $p=10^{-3}$ per gate and readout error $(e_0,e_1)=(0.01,0.03)$, as in Proposition~\ref{prop:hw}. With exact float pixels every map reaches $\ge0.998$ (rescaled map: $0.999\pm0.001$ in both bands). Last row: standard GASF with per-series min--max rescaling to $[0,1]$, which does not depend on the band.}
+\label{tab:downstream}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{llccccc}
+\toprule
+band & pixels & $\cos x$ (GASF) & resc.\ ($n{=}1$) & $g_2$ & $g_8$ & $g_{32}$\\
+\midrule
+edge & 8-bit & $0.631\pm0.020$ & $0.853\pm0.015$ & $0.887\pm0.005$ & $\mathbf{0.921}\pm0.012$ & $0.918\pm0.007$\\
+edge & hw & $0.679\pm0.029$ & $0.841\pm0.016$ & $0.940\pm0.007$ & $\mathbf{0.965}\pm0.004$ & $0.953\pm0.008$\\
+mid & 8-bit & $\mathbf{0.962}\pm0.006$ & $0.908\pm0.008$ & $0.914\pm0.009$ & $0.923\pm0.009$ & $0.933\pm0.009$\\
+mid & hw & $\mathbf{0.953}\pm0.007$ & $0.869\pm0.004$ & $0.885\pm0.007$ & $0.890\pm0.009$ & $0.889\pm0.013$\\
+\midrule
+\multicolumn{2}{l}{min--max GASF} & \multicolumn{5}{l}{float $0.992\pm0.005$;\quad 8-bit $0.993\pm0.003$;\quad hw $0.990\pm0.004$}\\
+\bottomrule
+\end{tabular}
+\end{table}

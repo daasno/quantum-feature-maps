@@ -1,0 +1,99 @@
+\documentclass{article} % For LaTeX2e
+\usepackage{iclr2025_conference,times}
+
+% Optional math commands from https://github.com/goodfeli/dlbook_notation.
+\input{math_commands.tex}
+
+\usepackage{hyperref}
+\usepackage{url}
+
+%%%%%%%%% TITLE - PLEASE UPDATE TITLE HERE
+\title{My Title}
+
+\author{Ambitious AI Researcher\\
+AI Research Institute\\
+123 AI Avenue, ML City\\
+\texttt{researcher@institute.ai}
+}
+
+\newcommand{\fix}{\marginpar{FIX}}
+\newcommand{\new}{\marginpar{NEW}}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+%%%%%%%%% ABSTRACT %%%%%%%%%
+Abstract here.
+%%%%%%%%% ABSTRACT %%%%%%%%%
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+%%%%%%%%% INTRODUCTION %%%%%%%%%
+Data re-uploading circuits are a widely studied model family in quantum machine learning. A single qubit that is repeatedly acted on by the data, interleaved with trainable rotations, can approximate any bounded function of its input \citep{Prezsalinas2021OneQubit}, and its expectation value is a partial Fourier series in the data whose degree is set by the number of encoding repetitions \citep{Yu2022PowerLimitations}. This makes the encoding stage a central design object: the number of repetitions fixes which functions of the data the model can express at all.
+
+We study a concrete consequence of this constraint. Quantum-inspired ``Gram encodings'' turn a feature vector $a=(a_1,\dots,a_d)$ with $a_i\in[0,\pi/2]$ into an image with pixels $G_{ij}=g(a_i+a_j)$, where $g$ is the expectation value of a single-qubit re-uploading circuit and the sums $x=a_i+a_j$ fill $[0,\pi]$. For the data, or a downstream model, to be recovered from the image, the pixel map must be \emph{stably invertible} on $[0,\pi]$. We quantify this by the invertibility modulus $\mu(g)=\operatorname{ess\,inf}_{[0,\pi]}|g'|$ (taken to be $0$ if $g$ is not injective), the reciprocal of the Lipschitz constant of $g^{-1}$. With $S$ measurement shots per pixel, the error in the recovered $x$ scales like $1/(\mu\sqrt S)$, so $\mu$ directly governs the shot cost of reading the encoding back out. Classically, any map with $|g|\le 1$ has $\mu\le 2/\pi$, attained by the affine ramp. The question is how much of this a circuit with $n$ encoding repetitions gives up, i.e.\ the deficit $\delta_n=2/\pi-\mu_n$, where $\mu_n$ is the best modulus over circuit-realisable $g$.
+
+The scope is deliberately narrow. We consider the one-qubit pixel map with data range $a_i\in[0,\pi/2]$ and up to $n\le 256$ repetitions, entirely in classical simulation. We make no hardware claim and no quantum-advantage claim, and we do not address multi-qubit circuits, other encoding gates, trained downstream models, or noise.
+
+Within this setting, the quantity $\delta_n$ is not understood. Combining the Fourier-series view of re-uploading circuits with the exact single-qubit expressivity characterisation \citep{Yu2022PowerLimitations}, whose polynomial conditions belong to the quantum signal processing lineage \citep{Low2016HamiltonianSimulation,Gilyn2018QuantumSingular}, together with Fej\'er--Riesz factorisation, we show that the realisable class is exactly the real trigonometric polynomials of degree at most $n$ with $\sup_{\mathbb R}|g|\le1$. Computing $\mu_n$ thereby becomes a semi-infinite linear program and an extremal problem in approximation theory. It is \emph{not} a ramp-approximation problem: the slope constraint holds only on half a period, the sup bound holds everywhere, and the return half-period is free. The extremizers exploit this freedom by oscillating at full amplitude $\pm1$ on the return arc.
+
+\paragraph{Contributions.} We label the status of each result.
+\begin{itemize}
+\item (Proved) Every degree-1 circuit has $\mu=0$; this is a boundary effect of the sums filling exactly half a period.
+\item (Proved) The realisable class is characterised exactly, constructively via layer peeling.
+\item (Proved) $\mu_2=2\sqrt2/(3^{1/4}(3+\sqrt3))\approx0.4542$, which is $71.3\%$ of $2/\pi$, with an explicit optimiser and a dual certificate.
+\item (Proved) Rate bounds $\mu_n^2/(\pi n^2)\le\delta_n\le C_r\,n^{-(2r-1)/(2r)}$ for every $r\ge2$, i.e.\ $1/n^2\lesssim\delta_n\lesssim n^{-1+\varepsilon}$.
+\item (Numerical) A cutting-plane LP computes $\mu_n$ to about $10^{-7}$ for $n\le256$, reaching $99.8\%$ of $2/\pi$ at $n=256$. Held-out tests of fitted asymptotic forms contradict a natural $\Theta(1/n)$ guess and point to $\delta_n=o(1/n)$.
+\item (Conjecture and open problem) $\delta_n=o(1/n)$, plausibly $\delta_n\asymp1/(n\log n)$. The precise rate, and a proof that goes beyond corner-local arguments, remain open.
+\end{itemize}
+%%%%%%%%% INTRODUCTION %%%%%%%%%
+
+\section{Related Work}
+\label{sec:related_work}
+%%%%%%%%% RELATED WORK %%%%%%%%%
+\paragraph{Fourier and expressivity analyses of data re-uploading circuits.}
+The spectrum of a re-uploading model is set by its encoding gates: $n$ repetitions yield frequencies $\{-n,\dots,n\}$, but the coefficients are not arbitrary, so the reachable coefficient set is a genuine question. For one qubit, \citet{Prezsalinas2021OneQubit} give two universality proofs, one via Fourier series, for bounded target functions, and \citet{Yu2022PowerLimitations} tie trainable gate parameters to Fourier coefficients and discuss the limits of single-qubit models for multivariate functions. \citet{Wach2023DataReuploading} extend re-uploading to a single qudit and show how the number of layers and the choice of operators govern expressivity. More recently, \citet{Topel2026OvercomingFourier} study a training pathology of re-uploading classifiers tied to their Fourier structure; we regard this as concurrent and orthogonal work, since it concerns optimisation rather than the realisable class. These works give spectrum, approximation, and universality statements. They do not study an operational quantity such as stable invertibility of the output map on a bounded data range, and they do not give sharp quantitative extremal constants. We combine the spectrum characterisation with an exact realisability lemma to turn invertibility into a well-posed extremal problem.
+
+\paragraph{Single-qubit realisability via quantum signal processing.}
+Quantum signal processing expresses polynomial transformations through interleaved signal and control rotations. It was generalised to singular values by quantum singular value transformation \citep{Gilyn2018QuantumSingular} and is closely related to qubitisation \citep{Low2016HamiltonianSimulation}. \citet{Yu2022PowerLimitations} give necessary and sufficient polynomial conditions for single-qubit re-uploading unitaries (parity, degree, and $|P|^2+|Q|^2=1$) with an inductive layer-peeling proof; the lemma is numbered differently across versions. \citet{Dong2022InfiniteQuantum} study the limiting behaviour of phase factors as the degree grows. None of these optimise operational properties such as the minimum slope of the expectation value over a half-period. Using the Yu et al.\ lemma with Fej\'er--Riesz factorisation, we show that every bounded real trigonometric polynomial of degree at most $n$ is realisable, so that maximising the minimum slope becomes a semi-infinite linear program.
+
+\paragraph{Extremal inequalities for trigonometric polynomials.}
+Our proven bounds use classical tools: the Bernstein--Szeg\H{o} inequality $g'^2+n^2g^2\le n^2\|g\|_\infty^2$ for the lower bound $\delta_n\ge\mu_n^2/(\pi n^2)$, and generalised Jackson kernels proportional to $(\sin(Nt/2)/\sin(t/2))^{2r}$ with tail-mass estimates for the upper bound \citep[cf.][]{Jordo2013JacksonKernels}; the cited analysis of such kernels is set on the sphere, so we only use it as background for the kernel family. These tools give global or corner-local derivative and approximation bounds. In our setting they yield a $1/n^2$ lower bound and an upper bound with a poor constant. A stretched-interval dual computed numerically also scales as $1/n^2$, and the structure of the true LP dual indicates that any better rate must couple the interval corners to the return region. We state the sharp rate as an open problem.
+
+\paragraph{One-sided and monotone extremal approximation.}
+Beurling--Selberg-type problems seek extremal majorants and minorants of exponential type or of bounded trigonometric degree. \citet{Carneiro2008SomeExtremal} treat a class of even functions and give periodic versions with trigonometric polynomial majorants and minorants, and \citet{Carneiro2011BandlimitedApproximations} obtain optimal $L^1$ bandlimited approximations of truncated and odd Gaussians. These problems have different objectives and constraint sets (majorants or minorants of a fixed function, or $L^1$ error), whereas ours maximises $\min g'$ on a half-period subject to $\|g\|_\infty\le1$ with a free return half-period. To our knowledge this problem has not been studied. Its extremizers saturate $|g|=1$ across the return arc, which distinguishes it from ramp approximation by Fourier series and from classical one-sided approximation.
+%%%%%%%%% RELATED WORK %%%%%%%%%
+
+\section{Methodology}
+\label{sec:method}
+%%%%%%%%% METHOD %%%%%%%%%
+Methodology here.
+%%%%%%%%% METHOD %%%%%%%%%
+
+\section{Experiments}
+\label{sec:experiments}
+%%%%%%%%% EXPERIMENTS %%%%%%%%%
+Experimental setup, results, and analysis here.
+%%%%%%%%% EXPERIMENTS %%%%%%%%%
+
+\section{Conclusion}
+\label{sec:conclusion}
+%%%%%%%%% CONCLUSION %%%%%%%%%
+Conclusion here.
+%%%%%%%%% CONCLUSION %%%%%%%%%
+
+%%%%%%%%% REFERENCES %%%%%%%%%
+\bibliography{references}
+\bibliographystyle{iclr2025_conference}
+%%%%%%%%% REFERENCES %%%%%%%%%
+
+%%%%%%%%% Appendix %%%%%%%%%
+% If you want to add appendix, uncomment the following lines:
+% \appendix
+% \section{xxx}
+%%%%%%%%% Appendix %%%%%%%%%
+
+\end{document}

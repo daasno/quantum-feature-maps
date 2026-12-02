@@ -1,0 +1,25 @@
+  n=384 it0 [highs] pts=4610 up=0.6359090647 lo=0.6234935345 gap=1.24e-02 n*delta in [0.272912, 5.040475] (124s)
+  n=384 it1 [highs] pts=4894 up=0.6359036863 lo=0.6250952943 gap=1.08e-02 n*delta in [0.274977, 4.425400] (157s)
+  n=384 it2 [highs] pts=5176 up=0.6358996559 lo=0.6334115466 gap=2.49e-03 n*delta in [0.276525, 1.231959] (245s)
+  n=384 it3 [highs] pts=5460 up=0.6358975030 lo=0.6280568709 gap=7.84e-03 n*delta in [0.277351, 3.288154] (178s)
+  n=384 it4 [highs] pts=5743 up=0.6358971062 lo=0.6300814850 gap=5.82e-03 n*delta in [0.277504, 2.510702] (199s)
+  n=384 it5 [highs] pts=6027 up=0.6358968818 lo=0.6280297331 gap=7.87e-03 n*delta in [0.277590, 3.298575] (2905s)
+  n=384 it6 [highs] pts=6309 up=0.6358968468 lo=0.6275206483 gap=8.38e-03 n*delta in [0.277603, 3.494064] (944s)
+  n=384 it7 [highs] pts=6591 up=0.6358968644 lo=0.6358647335 gap=3.21e-05 n*delta in [0.277597, 0.289935] (522s)
+  n=384 it8 [highs] pts=6875 up=0.6358968589 lo=0.6292378861 gap=6.66e-03 n*delta in [0.277599, 2.834644] (201s)
+    highs: status 4 (The HiGHS status code was not recognized. (HiGHS Status 15: model_status is Unkn); retrying
+    highs-ds: status 4 (The HiGHS status code was not recognized. (HiGHS Status 15: model_status is Unkn); retrying
+  n=384 it9 [highs-ipm] pts=7157 up=0.6358968270 lo=0.6266820526 gap=9.21e-03 n*delta in [0.277611, 3.816084] (4144s)
+  n=384 it10 [highs] pts=7440 up=0.6358968654 lo=0.6358959425 gap=9.23e-07 n*delta in [0.277596, 0.277951] (1212s)
+  n=384 it11 [highs] pts=7723 up=0.6358968895 lo=0.6358948787 gap=2.01e-06 n*delta in [0.277587, 0.278359] (551s)
+  n=384 it12 [highs] pts=8005 up=0.6358968510 lo=0.6288651205 gap=7.03e-03 n*delta in [0.277602, 2.977786] (780s)
+  n=384 it13 [highs] pts=8287 up=0.6358968858 lo=0.6358967221 gap=1.64e-07 n*delta in [0.277588, 0.277651] (791s)
+  n=384 it14 [highs] pts=8569 up=0.6358968525 lo=0.6306227186 gap=5.27e-03 n*delta in [0.277601, 2.302869] (668s)
+  n=384 it15 [highs] pts=8851 up=0.6358968541 lo=0.6248226537 gap=1.11e-02 n*delta in [0.277601, 4.530094] (519s)
+  n=384 it16 [highs] pts=9132 up=0.6358968548 lo=0.6277480798 gap=8.15e-03 n*delta in [0.277600, 3.406730] (802s)
+  n=384 it17 [highs] pts=9414 up=0.6358968685 lo=0.6358966421 gap=2.26e-07 n*delta in [0.277595, 0.277682] (241s)
+    highs: status 4 (The HiGHS status code was not recognized. (HiGHS Status 15: model_status is Unkn); retrying
+    highs-ds: status 4 (The HiGHS status code was not recognized. (HiGHS Status 15: model_status is Unkn); retrying
+  n=384 it18 [highs-ipm] pts=9698 up=0.6358968618 lo=0.6358965842 gap=2.78e-07 n*delta in [0.277598, 0.277704] (1453s)
+# stopped manually after it18: gap 2.8e-7 at the HiGHS-tolerance plateau (same plateau as n<=256); final line written from it18 bracket
+  384 lo=0.6358965842 up=0.6358968618 n*delta in [0.277598, 0.277704] (18388s)

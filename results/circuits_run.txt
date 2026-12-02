@@ -1,0 +1,21 @@
+A. round trip: random circuit -> g -> rebuilt circuit -> g
+        random  n=  1  max|<Z>-g|=1.11e-15  unitarity=2.2e-16  mu(sim)=0.000000
+        random  n=  3  max|<Z>-g|=1.67e-15  unitarity=6.7e-16  mu(sim)=0.000000
+        random  n=  8  max|<Z>-g|=3.28e-15  unitarity=6.7e-16  mu(sim)=0.000000
+B. edge case with double unit-circle roots: g = cos x (GAF), n = 1
+           cos  n=  1  max|<Z>-g|=8.88e-16  unitarity=4.4e-16  mu(sim)=0.000000  (expected 0.000000)
+C. paper targets
+   g_2 (exact)  n=  2  max|<Z>-g|=2.22e-15  unitarity=5.6e-16  mu(sim)=0.454167  (expected 0.454167)
+      g_3 (LP)  n=  3  max|<Z>-g|=4.44e-15  unitarity=1.8e-15  mu(sim)=0.517081  (expected 0.517081)
+      g_8 (LP)  n=  8  max|<Z>-g|=9.75e-13  unitarity=3.6e-14  mu(sim)=0.585509
+     g_16 (LP)  n= 16  max|<Z>-g|=2.44e-11  unitarity=4.1e-14  mu(sim)=0.612992
+     g_32 (LP)  n= 32  max|<Z>-g|=5.44e-11  unitarity=5.8e-13  mu(sim)=0.625432
+
+Gate angles (ZYZ, radians):
+  g_2 W_0: alpha=+0.638700 beta=+2.737353 gamma=+4.712389
+  g_2 W_1: alpha=-1.876821 beta=+1.415472 gamma=+4.073689
+  g_2 W_2: alpha=+3.141593 beta=+1.570796 gamma=-1.264772
+  g_3 W_0: alpha=-1.129500 beta=+3.052815 gamma=-0.000000
+  g_3 W_1: alpha=-4.798877 beta=+0.486763 gamma=-0.441296
+  g_3 W_2: alpha=+3.662726 beta=+1.372437 gamma=+0.086488
+  g_3 W_3: alpha=+3.141593 beta=+1.570796 gamma=-0.521133

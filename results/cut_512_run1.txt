@@ -1,0 +1,19 @@
+  n=512 it0 [highs] pts=6146 up=0.6361074083 lo=0.6237613825 gap=1.23e-02 n*delta in [0.262330, 6.583496] (398s)
+  n=512 it1 [highs] pts=6527 up=0.6360991896 lo=0.6248281915 gap=1.13e-02 n*delta in [0.266538, 6.037289] (496s)
+  n=512 it2 [highs] pts=6907 up=0.6360939725 lo=0.6248990451 gap=1.12e-02 n*delta in [0.269210, 6.001012] (1377s)
+    highs: status 4 (The HiGHS status code was not recognized. (HiGHS Status 15: model_status is Unkn); retrying
+    highs-ds: status 4 (The HiGHS status code was not recognized. (HiGHS Status 15: model_status is Unkn); retrying
+  n=512 it3 [highs-ipm] pts=7287 up=0.6360915690 lo=0.6256420497 gap=1.04e-02 n*delta in [0.270440, 5.620594] (7911s)
+    highs: status 4 (The HiGHS status code was not recognized. (HiGHS Status 15: model_status is Unkn); retrying
+    highs-ds: status 4 (The HiGHS status code was not recognized. (HiGHS Status 15: model_status is Unkn); retrying
+    highs-ipm: status 4 (The HiGHS status code was not recognized. (HiGHS Status 15: model_status is Unkn); retrying
+Traceback (most recent call last):
+  File "/home/saad/Desktop/quantum_feature_maps/lp_cutting_ckpt.py", line 84, in <module>
+    t = time.time(); bk, up, lo = solve(n)
+                                  ^^^^^^^^
+  File "/home/saad/Desktop/quantum_feature_maps/lp_cutting_ckpt.py", line 57, in solve
+    r, meth = lp(c, A, b, n)
+              ^^^^^^^^^^^^^^
+  File "/home/saad/Desktop/quantum_feature_maps/lp_cutting_ckpt.py", line 25, in lp
+    raise RuntimeError("all HiGHS methods failed")
+RuntimeError: all HiGHS methods failed

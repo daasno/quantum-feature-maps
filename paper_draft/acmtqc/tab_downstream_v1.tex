@@ -1,0 +1,16 @@
+\begin{table}[t]
+\centering\small
+\caption{Downstream test (\status{numerical}): test accuracy of the same small CNN trained on GASF-style Gram images $G_{ij}=g(\arccos\tilde x_i+\arccos\tilde x_j)$ of length-$32$ series (bump vs.\ no bump; $4000$ train, $2000$ test; mean $\pm$ std over $3$ seeds). \emph{Edge}: series confined to $\tilde x\in[0,0.1]$, so angle sums lie near $\pi$, where $\cos$ is flat; \emph{mid}: $\tilde x\in[0.45,0.55]$. With exact float pixels every map, and a 1-D CNN on the raw series, reaches $\ge0.998$.}
+\label{tab:downstream}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llcccc}
+\toprule
+band & pixels & $\cos x$ (GASF) & $g_2$ & $g_8$ & $g_{32}$\\
+\midrule
+edge & 8-bit & $0.635\pm0.005$ & $0.883\pm0.008$ & $\mathbf{0.925}\pm0.008$ & $0.919\pm0.005$\\
+edge & $S{=}10^3$ & $0.518\pm0.014$ & $0.519\pm0.013$ & $0.579\pm0.014$ & $\mathbf{0.591}\pm0.009$\\
+mid & 8-bit & $\mathbf{0.960}\pm0.000$ & $0.907\pm0.004$ & $0.920\pm0.006$ & $0.929\pm0.005$\\
+mid & $S{=}10^3$ & $\mathbf{0.553}\pm0.016$ & $0.501\pm0.013$ & $0.522\pm0.010$ & $0.527\pm0.014$\\
+\bottomrule
+\end{tabular}
+\end{table}

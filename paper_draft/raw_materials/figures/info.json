@@ -1,0 +1,14 @@
+[
+  {
+    "name": "fig_rate_ndelta.png",
+    "caption": "Scaled deficit n*delta_n of the optimal invertibility modulus, from the cutting-plane LP (bracket width below 1e-4 for every point shown). Curves: three asymptotic forms fitted only on 16 <= n <= 128. Open squares (n = 160, 256) are held-out points. The Theta(1/n) form a + b/ln n over-predicts both held-out points; the two o(1/n) forms match them. A period-3 wobble of about +-0.005 is visible."
+  },
+  {
+    "name": "fig_bounds.png",
+    "caption": "Log-log comparison of the numerical optimum delta_n = 2/pi - mu_n with the two proven bounds: the Bernstein-Szego lower bound mu_2^2/(pi n^2) and an explicit feasible construction (trapezoid wave convolved with a Jackson kernel). The construction converges like n^{-3/4} to n^{-1+eps}; the optimum lies close to, and slightly below, a 1/n reference slope."
+  },
+  {
+    "name": "fig_extremizers.png",
+    "caption": "Left: the exact optimal degree-2 pixel map g_2(x) = -2 mu_2 cos x + (mu_2/2) sin 2x with mu_2 = 0.45417, and the LP-optimal g_32, compared with the ideal ramp (triangle wave). Only x in [0, pi] is data; outside, g just has to stay in [-1, 1]. Right: zoom past the corner at x = pi in the scaled variable s = n(x - pi), for n = 32, 64, 128. The optimum drops to about -1 within s ~ 10 and then oscillates at full amplitude."
+  }
+]

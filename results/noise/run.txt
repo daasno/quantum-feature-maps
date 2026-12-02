@@ -1,0 +1,22 @@
+A cos (n=1, GAF)         minF=1.000  S=100:0.1357  S=1000:0.0429  S=10000:0.0133  S=100000:0.0034  S=100, 8-bit:0.1369  S=1000, 8-bit:0.0654  S=10000, 8-bit:0.0704  S=100000, 8-bit:0.0750  S=inf, 8-bit:0.0873
+A g2                     minF=0.206  S=100:0.2165  S=1000:0.0710  S=10000:0.0224  S=100000:0.0072  S=100, 8-bit:0.2151  S=1000, 8-bit:0.0703  S=10000, 8-bit:0.0227  S=100000, 8-bit:0.0091  S=inf, 8-bit:0.0086
+A g8                     minF=0.343  S=100:0.1726  S=1000:0.0540  S=10000:0.0175  S=100000:0.0055  S=100, 8-bit:0.1719  S=1000, 8-bit:0.0555  S=10000, 8-bit:0.0180  S=100000, 8-bit:0.0071  S=inf, 8-bit:0.0067
+A g32                    minF=0.391  S=100:0.1628  S=1000:0.0515  S=10000:0.0162  S=100000:0.0051  S=100, 8-bit:0.1631  S=1000, 8-bit:0.0514  S=10000, 8-bit:0.0167  S=100000, 8-bit:0.0066  S=inf, 8-bit:0.0063
+A ramp (classical ref.)  minF=0.405  S=100:0.1602  S=1000:0.0502  S=10000:0.0160  S=100000:0.0050  S=100, 8-bit:0.1585  S=1000, 8-bit:0.0504  S=10000, 8-bit:0.0164  S=100000, 8-bit:0.0065  S=inf, 8-bit:0.0062
+part A done (4s)
+Traceback (most recent call last):
+  File "/home/saad/Desktop/quantum_feature_maps/noise_study.py", line 175, in <module>
+    B = part_b(M); json.dump(B, open(f"{OUT}/part_b.json", "w"), indent=1)
+        ^^^^^^^^^
+  File "/home/saad/Desktop/quantum_feature_maps/noise_study.py", line 154, in part_b
+    ah, a0 = joint_decode(m, noisy(gt, S, q), d)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/saad/Desktop/quantum_feature_maps/noise_study.py", line 117, in joint_decode
+    sol = least_squares(res, a0 + 1e-9, jac=jac, bounds=(0, np.pi / 2), xtol=1e-12, ftol=1e-12, gtol=1e-12)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/saad/Desktop/quantum_feature_maps/.venv/lib/python3.12/site-packages/scipy/_lib/_util.py", line 662, in inner
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/saad/Desktop/quantum_feature_maps/.venv/lib/python3.12/site-packages/scipy/optimize/_lsq/least_squares.py", line 901, in least_squares
+    raise ValueError("Initial guess is outside of provided bounds")
+ValueError: Initial guess is outside of provided bounds

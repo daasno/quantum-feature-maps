@@ -1,0 +1,26 @@
+.venv/
+__pycache__/
+*.pyc
+# LaTeX build files
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+# checkpoints of running solver
+results/ckpt_*.npz
+nohup.out
+# old venue drafts and intermediate writing material (kept locally)
+paper_draft/neurips27/
+paper_draft/ijcai27/
+paper_draft/content_refinement_workdir/
+paper_draft/literature_agent_output/
+paper_draft/draft_neurips27_*.pdf
+paper_draft/draft_ijcai27_*.pdf
+paper_draft/draft_v0.pdf
+paper_draft/draft_acmtqc_v2_interim*.pdf
+paper_draft/acmtqc/main_before_*.tex
+paper_draft/acmtqc/references_before_*.bib

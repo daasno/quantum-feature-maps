@@ -1,0 +1,4 @@
+  resuming n=512 at it4 (7662 pts)
+    highs: status 4 (The HiGHS status code was not recognized. (HiGHS Status 15: model_status is Unkn); retrying
+    highs-ds: status 4 (The HiGHS status code was not recognized. (HiGHS Status 15: model_status is Unkn); retrying
+    highs-ipm: status 4 (The HiGHS status code was not recognized. (HiGHS Status 15: model_status is Unkn); retrying
