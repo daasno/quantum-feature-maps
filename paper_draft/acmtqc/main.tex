@@ -26,13 +26,35 @@
 \title{How Invertibly Can a Data Re-uploading Circuit Encode a Sum?}
 \subtitle{An Extremal Problem for Bounded Trigonometric Polynomials}
 
-%% TODO(authors): names, affiliations, emails, ORCIDs.
-\author{Author Name}
-\email{author@example.org}
+%% TODO(authors): add \email{...} and \orcid{...} under each author.
+\author{Saad Noufel}
 \affiliation{%
-  \institution{Institution}
-  \city{City}
-  \country{Country}}
+  \institution{International University of Rabat}
+  \department{College of Engineering and Architecture, TICLab, LERMA Lab}
+  \city{Sala Al Jadida}
+  \postcode{11000}
+  \country{Morocco}}
+\author{Mehdi Najib}
+\affiliation{%
+  \institution{International University of Rabat}
+  \department{College of Engineering and Architecture, TICLab, LERMA Lab}
+  \city{Sala Al Jadida}
+  \postcode{11000}
+  \country{Morocco}}
+\author{Nadir Maaroufi}
+\affiliation{%
+  \institution{International University of Rabat}
+  \department{College of Engineering and Architecture, TICLab, LERMA Lab}
+  \city{Sala Al Jadida}
+  \postcode{11000}
+  \country{Morocco}}
+\author{Mohamed Bakhouya}
+\affiliation{%
+  \institution{International University of Rabat}
+  \department{College of Engineering and Architecture, TICLab, LERMA Lab}
+  \city{Sala Al Jadida}
+  \postcode{11000}
+  \country{Morocco}}
 
 \begin{abstract}
 Gram encodings turn a feature vector $a\in[0,\pi/2]^d$ into an image with pixels $g(a_i+a_j)$, where $g$ is the measured expectation value of a single-qubit data re-uploading circuit with $n$ encoding gates. We ask how faithfully such an encoder preserves its input. The worst-case lower Lipschitz constant of the whole image is exactly $\mu(g)\sqrt{d+2}$, with $\mu(g)=\min_{[0,\pi]}|g'|$, and maximising $\mu$ over realisable maps is an extremal problem for bounded trigonometric polynomials. The degree-1 map $\cos x$ of Gramian angular fields has $\mu=0$. We prove $\mu_2=2\sqrt2/(3^{1/4}(3+\sqrt3))$ and $1/n^2\lesssim2/\pi-\mu_n\le16/n$, and compute $\mu_n$ numerically up to $n=512$. Under ideal shot noise $\cos x$ is worst-case optimal, but any depolarising or readout error reverses this: its worst-case Fisher information drops to zero, that of a map with $\mu>0$ stays of order $\mu^2$, and the gate error sets an optimal depth. With fixed-range scaling, a CNN reaches $0.92$--$0.97$ accuracy with $\mu$-optimal maps against $0.63$--$0.68$ with $\cos x$ near the edge of the data range. All results are classical simulations.
